@@ -10,7 +10,7 @@
     .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 40px; }
     .filter-btn { padding: 9px 22px; border-radius: 30px; border: 2px solid var(--light-gray); background: var(--white); color: var(--text-muted); font-weight: 600; font-size: 0.88rem; cursor: pointer; transition: var(--transition); }
     .filter-btn:hover, .filter-btn.active { background: var(--leo-navy); color: var(--white); border-color: var(--leo-navy); }
-    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 28px; }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 24px; }
     .project-card { background: var(--white); border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--light-gray); transition: var(--transition); box-shadow: var(--shadow-sm); }
     .project-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
     .project-banner { height: 220px; display: flex; align-items: flex-end; padding: 20px; position: relative; }

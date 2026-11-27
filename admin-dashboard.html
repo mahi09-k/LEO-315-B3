@@ -130,8 +130,27 @@
     .activity-icon-wrap { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
     .activity-text { flex: 1; font-size: 0.85rem; }
     .activity-time { color: var(--mid-gray); font-size: 0.75rem; white-space: nowrap; }
-    @media(max-width:1024px) { .admin-sidebar{width:220px;} .admin-main{margin-left:220px;} .charts-grid{grid-template-columns:1fr;} }
-    @media(max-width:768px) { .admin-sidebar{transform:translateX(-100%);} .admin-sidebar.open{transform:translateX(0);} .admin-main{margin-left:0;} .admin-stat-grid{grid-template-columns:1fr 1fr;} }
+    @media(max-width:1024px) { .admin-sidebar{width:220px;} .admin-main{margin-left:220px;} .charts-grid{grid-template-columns:1fr;} .admin-two-col{grid-template-columns:1fr !important;} }
+    @media(max-width:768px) {
+      .admin-sidebar { transform: translateX(-100%); z-index: 1200; }
+      .admin-sidebar.open { transform: translateX(0); box-shadow: 8px 0 30px rgba(0,0,0,0.35); }
+      .admin-sidebar-toggle { display: inline-flex !important; align-items: center; justify-content: center; font-size: 1.35rem; color: var(--leo-navy); border: none; cursor: pointer; }
+      .admin-main { margin-left: 0; }
+      .admin-topbar { padding: 12px 16px; gap: 8px; }
+      .admin-topbar-title { font-size: 0.92rem; }
+      .admin-content { padding: 16px; }
+      .admin-stat-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .admin-inline-form { grid-template-columns: 1fr !important; }
+      .admin-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .admin-table-wrap table { min-width: 620px; }
+      .admin-table-header { flex-wrap: wrap; gap: 10px; }
+      .page-header-bar { flex-wrap: wrap; gap: 12px; }
+      .admin-login-box { padding: 26px 18px; }
+    }
+    @media(max-width:480px) {
+      .admin-stat-grid { grid-template-columns: 1fr; }
+      .admin-topbar-right > span:first-child { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -254,7 +273,7 @@
           </div>
 
           <!-- RECENT ACTIVITY + PENDING MEMBERS -->
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+          <div class="admin-two-col" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
             <div class="chart-card">
               <div class="chart-title">🕐 Recent Activity</div>
               <div class="recent-activity">
@@ -423,7 +442,7 @@
           </div>
           <div style="background:var(--white);border-radius:var(--radius-md);padding:24px;border:1px solid var(--light-gray);margin-bottom:24px;">
             <h4 style="margin-bottom:16px;">➕ Assign Volunteer to Activity</h4>
-            <form style="display:grid;grid-template-columns:1.2fr 1.2fr 1fr 0.6fr auto;gap:12px;align-items:end;" onsubmit="handleAddVolunteer(event)">
+            <form class="admin-inline-form" style="display:grid;grid-template-columns:1.2fr 1.2fr 1fr 0.6fr auto;gap:12px;align-items:end;" onsubmit="handleAddVolunteer(event)">
               <div class="form-group"><label class="form-label-light">Member *</label><select id="volMemberSelect" class="form-control-light" required></select></div>
               <div class="form-group"><label class="form-label-light">Activity / Program *</label><select id="volActivitySelect" class="form-control-light" required></select></div>
               <div class="form-group"><label class="form-label-light">Task / Role *</label><input type="text" id="volTask" class="form-control-light" placeholder="e.g. Coordinator / Logistics" required /></div>
@@ -481,7 +500,7 @@
           <div style="margin-bottom:24px;"><h3 style="margin-bottom:4px;">⚙️ Personal Gmail Administrators &amp; Moderators</h3><p style="font-size:0.88rem;">Only signed-in Administrators can assign or remove personal Gmail accounts authorized to manage activities and approve new members.</p></div>
           <div id="assignAdminCard" style="background:var(--white);border-radius:var(--radius-md);padding:28px;border:1px solid var(--light-gray);margin-bottom:24px;">
             <h4 style="margin-bottom:16px;">➕ Assign Personal Gmail</h4>
-            <form style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:12px;align-items:end;" onsubmit="addAdminFromSettings(event)">
+            <form class="admin-inline-form" style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:12px;align-items:end;" onsubmit="addAdminFromSettings(event)">
               <div class="form-group"><label class="form-label-light">Name</label><input type="text" id="setAdminName" class="form-control-light" placeholder="Full Name" required /></div>
               <div class="form-group"><label class="form-label-light">Personal Gmail</label><input type="email" id="setAdminEmail" class="form-control-light" placeholder="name@gmail.com" required /></div>
               <div class="form-group"><label class="form-label-light">Password</label><input type="password" id="setAdminPass" class="form-control-light" placeholder="Min 6 chars" minlength="6" required /></div>
@@ -596,6 +615,10 @@
       if (navItem) navItem.classList.add('active');
       const titles = { dashboard:'📊 Dashboard Overview', members:'👥 Member Management', events:'📅 Recent Activities & Events', volunteers:'🤝 Volunteer Management', announcements:'📢 Announcements & Notices', attendance:'✅ Attendance Tracking', reports:'📈 Reports & Analytics', settings:'⚙️ Gmail Admins & Moderators' };
       document.getElementById('pageTitle').textContent = titles[pageId] || '';
+      if (window.innerWidth <= 768) {
+        const sb = document.querySelector('.admin-sidebar');
+        if (sb) sb.classList.remove('open');
+      }
       syncAdminTables();
     }
 

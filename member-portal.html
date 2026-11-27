@@ -99,7 +99,19 @@
     .event-row:last-child { border-bottom: none; }
     .event-row-title { font-size: 0.94rem; font-weight: 700; color: var(--leo-navy); }
     .event-row-date { font-size: 0.82rem; color: var(--mid-gray); margin-top: 2px; }
-    @media(max-width:768px) { .auth-form-grid{grid-template-columns:1fr;} .auth-panel{padding:26px;} .dash-header{flex-wrap:wrap;} }
+    @media(max-width:768px) {
+      .auth-form-grid { grid-template-columns: 1fr; }
+      .auth-panel { padding: 22px 18px; }
+      .portal-wrap { padding: 24px 0 60px; }
+      .tab-btn { padding: 10px 12px; font-size: 0.86rem; }
+      .elder-admin-banner { flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px; }
+      .dash-header { flex-wrap: wrap; padding: 20px; gap: 14px; }
+      .dash-nav-tabs { overflow-x: auto; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+      .dash-nav-tab { white-space: nowrap; flex-shrink: 0; }
+      .dash-section { padding: 18px 16px; }
+      .dash-section-title { flex-wrap: wrap; gap: 8px; }
+      .profile-kv-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>

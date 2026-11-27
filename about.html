@@ -28,7 +28,7 @@
     .timeline-year { color: var(--leo-gold-dark); font-weight: 800; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; }
     .timeline-event { font-size: 1rem; font-weight: 700; color: var(--leo-navy); margin: 4px 0; }
     .timeline-desc { font-size: 0.88rem; color: var(--mid-gray); }
-    .values-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
+    .values-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 24px; }
     .value-card { background: var(--white); border-radius: var(--radius-md); padding: 32px 24px; border: 1px solid var(--light-gray); transition: var(--transition); }
     .value-card:hover { border-color: var(--leo-gold); transform: translateY(-4px); box-shadow: var(--shadow-md); }
     .value-icon { font-size: 2rem; margin-bottom: 16px; }
@@ -40,7 +40,7 @@
     .aff-logo { font-size: 2.5rem; margin-bottom: 14px; }
     .aff-name { color: var(--leo-gold); font-weight: 700; font-size: 1rem; margin-bottom: 8px; }
     .aff-desc { color: rgba(255,255,255,0.6); font-size: 0.82rem; }
-    @media(max-width:768px) { .mission-vision-grid { grid-template-columns: 1fr; } }
+    @media(max-width:768px) { .mission-vision-grid { grid-template-columns: 1fr; } .mv-card { padding: 28px 20px; } }
   </style>
 </head>
 <body>
