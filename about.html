@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us | Leo Club of Cumilla Victorians</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    .mission-vision-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-bottom: 60px; }
+    .mv-card {
+      border-radius: var(--radius-md); padding: 40px; position: relative; overflow: hidden;
+    }
+    .mv-card-mission { background: var(--leo-navy); color: var(--white); }
+    .mv-card-vision { background: linear-gradient(135deg, var(--leo-gold), var(--leo-gold-dark)); }
+    .mv-icon { font-size: 2.5rem; margin-bottom: 16px; }
+    .mv-title { font-size: 1.3rem; font-weight: 800; margin-bottom: 12px; }
+    .mv-card-mission .mv-title { color: var(--leo-gold); }
+    .mv-card-vision .mv-title { color: var(--leo-navy-dark); }
+    .mv-text { line-height: 1.8; }
+    .mv-card-mission .mv-text { color: rgba(255,255,255,0.8); }
+    .mv-card-vision .mv-text { color: var(--leo-navy); }
+    .history-timeline { position: relative; padding-left: 40px; }
+    .history-timeline::before { content: ''; position: absolute; left: 10px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--leo-gold), var(--leo-navy)); }
+    .timeline-item { position: relative; margin-bottom: 40px; }
+    .timeline-dot { position: absolute; left: -36px; top: 4px; width: 20px; height: 20px; border-radius: 50%; background: var(--leo-gold); border: 3px solid var(--white); box-shadow: 0 0 0 3px var(--leo-gold); }
+    .timeline-year { color: var(--leo-gold-dark); font-weight: 800; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; }
+    .timeline-event { font-size: 1rem; font-weight: 700; color: var(--leo-navy); margin: 4px 0; }
+    .timeline-desc { font-size: 0.88rem; color: var(--mid-gray); }
+    .values-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
+    .value-card { background: var(--white); border-radius: var(--radius-md); padding: 32px 24px; border: 1px solid var(--light-gray); transition: var(--transition); }
+    .value-card:hover { border-color: var(--leo-gold); transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .value-icon { font-size: 2rem; margin-bottom: 16px; }
+    .value-title { font-size: 1rem; font-weight: 700; margin-bottom: 10px; }
+    .affiliation-section { background: var(--leo-navy-dark); padding: 70px 0; }
+    .aff-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; }
+    .aff-card { text-align: center; padding: 32px 20px; border-radius: var(--radius-md); border: 1px solid rgba(255,200,46,0.15); background: rgba(255,255,255,0.04); transition: var(--transition); }
+    .aff-card:hover { background: rgba(255,200,46,0.08); border-color: rgba(255,200,46,0.3); }
+    .aff-logo { font-size: 2.5rem; margin-bottom: 14px; }
+    .aff-name { color: var(--leo-gold); font-weight: 700; font-size: 1rem; margin-bottom: 8px; }
+    .aff-desc { color: rgba(255,255,255,0.6); font-size: 0.82rem; }
+    @media(max-width:768px) { .mission-vision-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-brand">
+          <div class="nav-logo"><img src="assets/images/leo-logo.jpg" alt="Leo Club of Cumilla Victorians Logo" /></div>
+          <div class="nav-brand-text">
+            <span class="nav-brand-title">Leo Club of Cumilla Victorians</span>
+            <span class="nav-brand-sub">District 315-B3 · Bangladesh</span>
+          </div>
+        </a>
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link active">About</a></li>
+          <li><a href="activities.html" class="nav-link">Activities</a></li>
+          <li><a href="member-portal.html" class="nav-link">Members</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a href="member-portal.html" class="nav-btn-login">Log In</a>
+          <a href="member-portal.html#register" class="nav-btn-join">Join Leo</a>
+          <button class="hamburger"><span></span><span></span><span></span></button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html" class="breadcrumb-item">Home</a>
+        <span class="breadcrumb-sep">›</span>
+        <span class="breadcrumb-item active">About Us</span>
+      </div>
+      <h1 class="page-hero-title" style="margin-top:16px;">About Our Club</h1>
+      <p class="page-hero-desc">Discover the story, mission, values, and leadership behind the Leo Club of Cumilla Victorians — Bangladesh's proud youth service organization.</p>
+    </div>
+  </section>
+
+  <!-- MISSION & VISION -->
+  <section class="section-pad">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-label">Our Foundation</span>
+        <h2 class="section-title">Mission & Vision</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="mission-vision-grid fade-in">
+        <div class="mv-card mv-card-mission">
+          <div class="mv-icon">🎯</div>
+          <div class="mv-title">Our Mission</div>
+          <p class="mv-text">To empower the youth of Cumilla and Dhaka, Bangladesh to serve their communities, build leadership skills, and grow into responsible global citizens — guided by Lions Clubs International and our sponsoring body, the <strong>Lions Club of Chandpur Rupali</strong> under <strong>Leo District Council 315-B3, Bangladesh</strong>.</p>
+        </div>
+        <div class="mv-card mv-card-vision">
+          <div class="mv-icon">🌟</div>
+          <div class="mv-title">Our Vision</div>
+          <p class="mv-text">A Bangladesh where every young person has the opportunity to lead, serve, and excel — where Leo Club members become catalysts for a more caring, united, and prosperous society, starting from Cumilla and reaching every corner of the nation.</p>
+        </div>
+      </div>
+
+      <!-- VALUES -->
+      <div class="section-header fade-in">
+        <span class="section-label">Our Core Values</span>
+        <h2 class="section-title">What Guides Us</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="values-grid">
+        <div class="value-card fade-in">
+          <div class="value-icon">🏆</div>
+          <h4 class="value-title">Leadership</h4>
+          <p>We develop strong, ethical leaders who inspire others and drive positive change in their communities and beyond.</p>
+        </div>
+        <div class="value-card fade-in">
+          <div class="value-icon">🤝</div>
+          <h4 class="value-title">Service</h4>
+          <p>We believe in the transformative power of voluntary service and dedicate ourselves to bettering the lives of others.</p>
+        </div>
+        <div class="value-card fade-in">
+          <div class="value-icon">🌍</div>
+          <h4 class="value-title">Global Citizenship</h4>
+          <p>Connected to Lions Clubs International, we act locally but think globally — embracing diversity and international cooperation.</p>
+        </div>
+        <div class="value-card fade-in">
+          <div class="value-icon">💡</div>
+          <h4 class="value-title">Innovation</h4>
+          <p>We continuously seek creative solutions to community challenges, adapting modern approaches to traditional service needs.</p>
+        </div>
+        <div class="value-card fade-in">
+          <div class="value-icon">🫂</div>
+          <h4 class="value-title">Fellowship</h4>
+          <p>We foster meaningful friendships and a supportive community where every Leo feels valued, included, and empowered.</p>
+        </div>
+        <div class="value-card fade-in">
+          <div class="value-icon">📊</div>
+          <h4 class="value-title">Accountability</h4>
+          <p>We are transparent, responsible, and committed to measurable impact in everything we do — from finances to field operations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HISTORY TIMELINE -->
+  <section class="section-pad bg-light">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-label">Our Story</span>
+        <h2 class="section-title">Club History & Milestones</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div style="max-width:700px;margin:0 auto;">
+        <div class="history-timeline fade-in">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">2025–2026</div>
+            <div class="timeline-event">🦁 Club Officially Chartered</div>
+            <p class="timeline-desc">Leo Club of Cumilla Victorians was officially chartered as an <strong>Omega Leo Club</strong> under Lions Clubs International, <strong>Leo District Council 315-B3, Bangladesh</strong> — sponsored and mentored by the <strong>Lions Club of Chandpur Rupali</strong>.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">Growth Phase</div>
+            <div class="timeline-event">📈 Active Youth Leadership &amp; Campus Outreach</div>
+            <p class="timeline-desc">The club grew to 50+ active members, expanding activities to include tree plantations, childhood cancer awareness, digital safety campaigns, and education materials distribution across Cumilla schools.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">Award &amp; Recognition</div>
+            <div class="timeline-event">🏆 District Champion Club — District 315-B3</div>
+            <p class="timeline-desc">Recognized as District Champion Club under Leo District Council 315-B3, Bangladesh for outstanding community service — including October Service Week 2026 and youth leadership initiatives.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">CCN University Partnership</div>
+            <div class="timeline-event">🎓 Academic Collaboration with CCN University of Science and Technology</div>
+            <p class="timeline-desc">Strengthened ties with <strong>CCN University of Science and Technology (CCNUST)</strong>, Kotbari, Cumilla — a partnership that enables Leo Club projects to engage engineering and CSE students in youth leadership, digital literacy, and community development projects.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">Digital Era</div>
+            <div class="timeline-event">💻 Launch of Online Management System</div>
+            <p class="timeline-desc">Launched this modern digital platform — developed by CSE students at CCNUST as an academic SAD project — to streamline membership, event management, and administrative reporting.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">Present Day</div>
+            <div class="timeline-event">🌟 Growing Stronger — 50+ Active Leos</div>
+            <p class="timeline-desc">With 50+ active members, 15+ completed projects, and 1,500+ lives touched across Cumilla, the Leo Club of Cumilla Victorians continues to lead as a District Champion Club under Leo District Council 315-B3, Bangladesh.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXECUTIVE BOARD -->
+  <section class="section-pad" id="board">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-label">Official Roster · 03-07-2026</span>
+        <h2 class="section-title">Executive Committee 2026–2027</h2>
+        <p class="section-desc">Official Executive Committee of the Leo Club of Cumilla Victorians for the Leoistic Year 2026–2027 (Sponsored by Lions Club of Chandpur Rupali, District 315-B3, Bangladesh).</p>
+        <div class="section-divider"></div>
+      </div>
+      <div class="board-grid">
+        <div class="board-card fade-in"><div class="board-avatar"><img src="assets/images/advisor-saki-kaosar.jpg" alt="Lion Md. Saki Kaosar" /><span class="board-role-badge">Advisor</span></div><div class="board-name">Lion Md. Saki Kaosar</div><div class="board-position">Club Advisor</div><div class="board-dept">Lions Club of Chandpur Rupali</div></div>
+        <div class="board-card fade-in"><div class="board-avatar"><img src="assets/images/director-saikat-hredoy.jpg" alt="Leo Md. Saikat Hassan Hredoy" /><span class="board-role-badge">Director</span></div><div class="board-name">Leo Md. Saikat Hassan Hredoy</div><div class="board-position">Club Director</div><div class="board-dept">Leo Club of Cumilla Victorians</div></div>
+        <div class="board-card fade-in"><div class="board-avatar"><img src="assets/images/president-talha-sheyam.jpg" alt="Leo Md. Abu Talha Sheyam" /><span class="board-role-badge">President</span></div><div class="board-name">Leo Md. Abu Talha Sheyam</div><div class="board-position">President</div><div class="board-dept">Leoistic Year 2026–2027</div></div>
+        <div class="board-card fade-in"><div class="board-avatar"><img src="assets/images/ipp-abu-sayed-nayeem.jpg" alt="Leo Abu Sayed Mohammad Nayeem" /><span class="board-role-badge">IPP</span></div><div class="board-name">Leo Abu Sayed Mohammad Nayeem</div><div class="board-position">Immediate Past President (IPP)</div><div class="board-dept">Leo Club of Cumilla Victorians</div></div>
+        <div class="board-card fade-in"><div class="board-avatar"><img src="assets/images/vp-sakibul-hasan.jpg" alt="Leo Sakibul Hasan" /><span class="board-role-badge">VP</span></div><div class="board-name">Leo Sakibul Hasan</div><div class="board-position">Vice President</div><div class="board-dept">Leo Club of Cumilla Victorians</div></div>
+        <div class="board-card fade-in"><div class="board-avatar"><img src="assets/images/vp-rafiul-chowdhury.jpg" alt="Leo N.M. Rafiul Awal Chowdhury" /><span class="board-role-badge">VP</span></div><div class="board-name">Leo N.M. Rafiul Awal Chowdhury</div><div class="board-position">Vice President</div><div class="board-dept">Leo Club of Cumilla Victorians</div></div>
+        <div class="board-card fade-in"><div class="board-avatar"><img src="assets/images/secretary-tanvir-mustakin.jpg" alt="Leo Md. Tanvir Mustakin" /><span class="board-role-badge">Secretary</span></div><div class="board-name">Leo Md. Tanvir Mustakin</div><div class="board-position">Secretary</div><div class="board-dept">Leo Club of Cumilla Victorians</div></div>
+        <div class="board-card fade-in"><div class="board-avatar"><img src="assets/images/treasurer-sajjadul-samir.jpg" alt="Leo Sajjadul Islam Samir" /><span class="board-role-badge">Treasurer</span></div><div class="board-name">Leo Sajjadul Islam Samir</div><div class="board-position">Treasurer</div><div class="board-dept">Leo Club of Cumilla Victorians</div></div>
+        <div class="board-card fade-in"><div class="board-avatar"><img src="assets/images/pres-advisor-fahim.jpg" alt="Leo Mohai Bin Safi Fahim" /><span class="board-role-badge">Pres. Advisor</span></div><div class="board-name">Leo Mohai Bin Safi Fahim</div><div class="board-position">Advisor To The Club President</div><div class="board-dept">Leo Club of Cumilla Victorians</div></div>
+        <div class="board-card fade-in"><div class="board-avatar"><img src="assets/images/pres-advisor-juboraj.jpg" alt="Leo Juboraj Bhowmik" /><span class="board-role-badge">Pres. Advisor</span></div><div class="board-name">Leo Juboraj Bhowmik</div><div class="board-position">Advisor To The Club President</div><div class="board-dept">Leo Club of Cumilla Victorians</div></div>
+        <div class="board-card fade-in"><div class="board-avatar"><img src="assets/images/jt-sec-baized-mehedi.jpg" alt="Leo Baized Sarker Mehedi" /><span class="board-role-badge">Jt. Sec.</span></div><div class="board-name">Leo Baized Sarker Mehedi</div><div class="board-position">Joint Secretary</div><div class="board-dept">Leo Club of Cumilla Victorians</div></div>
+        <div class="board-card fade-in"><div class="board-avatar"><img src="assets/images/jt-sec-taybul-muttakim.jpg" alt="Leo Taybul Muttakim" /><span class="board-role-badge">Jt. Sec.</span></div><div class="board-name">Leo Taybul Muttakim</div><div class="board-position">Joint Secretary</div><div class="board-dept">Leo Club of Cumilla Victorians</div></div>
+        <div class="board-card fade-in"><div class="board-avatar"><img src="assets/images/membership-atikur-sagar.jpg" alt="Leo Atikur Rahman Sagar" /><span class="board-role-badge">Membership</span></div><div class="board-name">Leo Atikur Rahman Sagar</div><div class="board-position">Membership Chairperson</div><div class="board-dept">Leo Club of Cumilla Victorians</div></div>
+        <div class="board-card fade-in"><div class="board-avatar"><img src="assets/images/aid-sujon-miah.jpg" alt="Leo Sujon Miah" /><span class="board-role-badge">Special Aid</span></div><div class="board-name">Leo Sujon Miah</div><div class="board-position">President’s Special Aid</div><div class="board-dept">Leo Club of Cumilla Victorians</div></div>
+        <div class="board-card fade-in"><div class="board-avatar"><img src="assets/images/aid-abu-bakar.jpg" alt="Leo Abu Bakar Siddique" /><span class="board-role-badge">Special Aid</span></div><div class="board-name">Leo Abu Bakar Siddique</div><div class="board-position">President’s Special Aid</div><div class="board-dept">Leo Club of Cumilla Victorians</div></div>
+        <div class="board-card fade-in"><div class="board-avatar"><img src="assets/images/aid-jabir-momin.jpg" alt="Leo Jabir Bin Momin" /><span class="board-role-badge">Special Aid</span></div><div class="board-name">Leo Jabir Bin Momin</div><div class="board-position">President’s Special Aid</div><div class="board-dept">Leo Club of Cumilla Victorians</div></div>
+        <div class="board-card fade-in"><div class="board-avatar"><img src="assets/images/jt-treas-khadiza-neama.jpg" alt="Leo Khadiza Yeasmin Neama" /><span class="board-role-badge">Jt. Treas.</span></div><div class="board-name">Leo Khadiza Yeasmin Neama</div><div class="board-position">Joint Treasurer</div><div class="board-dept">Leo Club of Cumilla Victorians</div></div>
+        <div class="board-card fade-in"><div class="board-avatar"><img src="assets/images/tamer-faiyaz-saddique.jpg" alt="Leo Faiyaz Siddique" /><span class="board-role-badge">Tamer</span></div><div class="board-name">Leo Faiyaz Siddique</div><div class="board-position">Tamer</div><div class="board-dept">Leo Club of Cumilla Victorians</div></div>
+        <div class="board-card fade-in"><div class="board-avatar"><img src="assets/images/tail-twister-foysal.jpg" alt="Leo Md Foysal Hossain" /><span class="board-role-badge">Tail Twister</span></div><div class="board-name">Leo Md Foysal Hossain</div><div class="board-position">Tail Twister</div><div class="board-dept">Leo Club of Cumilla Victorians</div></div>
+        <div class="board-card fade-in"><div class="board-avatar"><img src="assets/images/program-moriom-adrita.jpg" alt="Leo Moriom Alam Adrita" /><span class="board-role-badge">Program</span></div><div class="board-name">Leo Moriom Alam Adrita</div><div class="board-position">Program Co-ordinator</div><div class="board-dept">Leo Club of Cumilla Victorians</div></div>
+        <div class="board-card fade-in"><div class="board-avatar"><img src="assets/images/sister-leo-sorna.jpg" alt="Leo Amena Akther Sorna" /><span class="board-role-badge">Sister Leo</span></div><div class="board-name">Leo Amena Akther Sorna</div><div class="board-position">Sister Leo Co-ordinator</div><div class="board-dept">Leo Club of Cumilla Victorians</div></div>
+        <div class="board-card fade-in"><div class="board-avatar"><img src="assets/images/cultural-elma.jpg" alt="Leo Jannatul Ferdous Elma" /><span class="board-role-badge">Cultural</span></div><div class="board-name">Leo Jannatul Ferdous Elma</div><div class="board-position">Cultural Co-ordinator</div><div class="board-dept">Leo Club of Cumilla Victorians</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPROVED CLUB MEMBERS (LIVE FROM PORTAL) -->
+  <section class="section-pad bg-light" id="club-members" style="padding:70px 0;">
+    <div class="container">
+      <div class="section-header fade-in" style="margin-bottom:36px;">
+        <span class="section-label">Verified Roster</span>
+        <h2 class="section-title">Approved Club Members</h2>
+        <p class="section-desc">Members who register through the Member Portal appear here automatically once approved by a club Administrator or Moderator.</p>
+        <div class="section-divider"></div>
+      </div>
+      <div class="board-grid" id="approvedMembersGrid"></div>
+    </div>
+  </section>
+
+  <!-- AFFILIATIONS -->
+  <section class="affiliation-section">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-label" style="color:var(--leo-gold);background:rgba(255,200,46,0.1);border-color:rgba(255,200,46,0.3);">Affiliations & Partners</span>
+        <h2 class="section-title text-white">Globally Connected, Locally Committed</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="aff-grid">
+        <div class="aff-card fade-in">
+          <div class="aff-logo">🌐</div>
+          <div class="aff-name">Lions Clubs International</div>
+          <p class="aff-desc">Global parent organization — 1.4 million members, 46,000+ clubs worldwide, serving communities since 1917.</p>
+        </div>
+        <div class="aff-card fade-in">
+          <div class="aff-logo">🦁</div>
+          <div class="aff-name">Leo Clubs International</div>
+          <p class="aff-desc">The official youth wing of LCI — over 7,000 Leo Clubs in 140+ countries empowering young leaders aged 18–30 (Omega clubs).</p>
+        </div>
+        <div class="aff-card fade-in">
+          <div class="aff-logo">🇧🇩</div>
+          <div class="aff-name">Multiple District 315-B3<br>Bangladesh</div>
+          <p class="aff-desc">Our specific district zone covering Cumilla and greater Chittagong regions under Lions Clubs International's Bangladesh national governance framework.</p>
+        </div>
+        <div class="aff-card fade-in">
+          <div class="aff-logo">🏛️</div>
+          <div class="aff-name">Lions Club of Chandpur Rupali<br><small style="font-weight:400;font-size:0.75rem;">(Official Sponsoring Lions Club)</small></div>
+          <p class="aff-desc">Our sponsoring Lions Club under Lions Clubs International District 315-B3, providing mentorship, leadership guidance, and support to Leo Club of Cumilla Victorians.</p>
+        </div>
+        <div class="aff-card fade-in">
+          <div class="aff-logo">🏆</div>
+          <div class="aff-name">District Champion Club<br><small style="font-weight:400;font-size:0.75rem;">(Leo District Council 315-B3, BD)</small></div>
+          <p class="aff-desc">Recognized as District Champion Club under Leo District Council 315-B3, Bangladesh — serving alongside sister Leo clubs in Cumilla &amp; Dhaka.</p>
+        </div>
+        <div class="aff-card fade-in">
+          <div class="aff-logo">🎓</div>
+          <div class="aff-name">CCN University of Science<br>& Technology (CCNUST)</div>
+          <p class="aff-desc">Our academic partner in Kotbari, Cumilla — CSE students developed this digital management platform as a System Analysis & Design (SAD) sessional project.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">
+            <div class="footer-logo-icon" style="background:var(--white);overflow:hidden;"><img src="assets/images/leo-logo.jpg" alt="Leo Club of Cumilla Victorians Logo" /></div>
+            <div class="footer-logo-name">Leo Club of Cumilla Victorians</div>
+          </div>
+          <p class="footer-desc">A youth service organization under Lions Clubs International, committed to leadership, community service, and creating opportunity for young people across Cumilla, Bangladesh.</p>
+          <div class="district-badge">🌐 District 315-B3 · Multiple District 315 Bangladesh</div>
+        </div>
+        <div>
+          <div class="footer-heading">Quick Links</div>
+          <ul class="footer-links">
+            <li><a href="index.html" class="footer-link">Home</a></li>
+            <li><a href="about.html" class="footer-link">About the Club</a></li>
+            <li><a href="activities.html" class="footer-link">Activities & Projects</a></li>
+            <li><a href="member-portal.html" class="footer-link">Member Portal</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Our Causes</div>
+          <ul class="footer-links">
+            <li><a href="activities.html" class="footer-link">🌳 Environment</a></li>
+            <li><a href="activities.html" class="footer-link">🎗️ Health &amp; Awareness</a></li>
+            <li><a href="activities.html" class="footer-link">📚 Youth Education</a></li>
+            <li><a href="activities.html" class="footer-link">🌐 Digital Safety</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Contact</div>
+          <div class="footer-contact">
+            <div class="footer-contact-item">
+              <span class="contact-icon">📍</span>
+              <div class="contact-info"><div class="contact-label">Sponsored By</div><div class="contact-value">Lions Club of Chandpur Rupali · Cumilla &amp; Dhaka, BD</div></div>
+            </div>
+            <div class="footer-contact-item">
+              <span class="contact-icon">📧</span>
+              <div class="contact-info"><div class="contact-label">Email &amp; WhatsApp</div><div class="contact-value">leoclubofcumillavictorians@gmail.com<br>WhatsApp: 01626629696</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,0.08);">
+      <div class="container">
+        <div class="footer-bottom">
+          <span class="footer-bottom-text">© 2026 Leo Club of Cumilla Victorians · Lions Clubs International District 315-B3 Bangladesh</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <button class="scroll-top" aria-label="Scroll to top">↑</button>
+  <script src="assets/js/main.js"></script>
+  <script>
+    (function renderApprovedMembers() {
+      const grid = document.getElementById('approvedMembersGrid');
+      if (!grid) return;
+      let members = [];
+      try { members = JSON.parse(localStorage.getItem('leo_cv_members')) || []; } catch {}
+      const approved = members.filter(m => m.status === 'Active');
+      if (!approved.length) {
+        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:28px;background:var(--white);border-radius:var(--radius-md);border:1px solid var(--light-gray);color:var(--mid-gray);">New members approved by the Administrator/Moderator will appear here automatically. <a href="member-portal.html#register" style="color:var(--leo-navy);font-weight:700;">Join Leo →</a></div>';
+        return;
+      }
+      grid.innerHTML = approved.map(m => {
+        const initials = ((m.firstName[0] || '') + (m.lastName[0] || '')).toUpperCase();
+        return `
+          <div class="board-card fade-in visible">
+            <div class="board-avatar">${initials}<span class="board-role-badge">Approved</span></div>
+            <div class="board-name">${m.firstName} ${m.lastName}</div>
+            <div class="board-position">${m.role || 'Leo Member'}</div>
+            <div class="board-dept">${m.memberId} · ${m.institution} · ${m.area}</div>
+          </div>`;
+      }).join('');
+    })();
+  </script>
+</body>
+</html>

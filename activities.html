@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Activities & Projects | Leo Club of Cumilla Victorians</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 40px; }
+    .filter-btn { padding: 9px 22px; border-radius: 30px; border: 2px solid var(--light-gray); background: var(--white); color: var(--text-muted); font-weight: 600; font-size: 0.88rem; cursor: pointer; transition: var(--transition); }
+    .filter-btn:hover, .filter-btn.active { background: var(--leo-navy); color: var(--white); border-color: var(--leo-navy); }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 28px; }
+    .project-card { background: var(--white); border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--light-gray); transition: var(--transition); box-shadow: var(--shadow-sm); }
+    .project-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+    .project-banner { height: 220px; display: flex; align-items: flex-end; padding: 20px; position: relative; }
+    .project-emoji { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-60%); font-size: 5rem; opacity: 0.6; }
+    .project-tag { background: rgba(255,255,255,0.9); color: var(--leo-navy); font-size: 0.72rem; font-weight: 700; padding: 5px 12px; border-radius: 20px; text-transform: uppercase; letter-spacing: 1px; position: relative; z-index: 1; }
+    .project-body { padding: 22px; }
+    .project-title { font-size: 1.1rem; margin-bottom: 8px; }
+    .project-date { color: var(--leo-gold-dark); font-size: 0.82rem; font-weight: 600; margin-bottom: 10px; }
+    .project-desc { font-size: 0.88rem; margin-bottom: 18px; }
+    .project-impact { display: flex; gap: 16px; padding: 14px; background: var(--off-white); border-radius: var(--radius-sm); }
+    .impact-item { text-align: center; flex: 1; }
+    .impact-value { font-size: 1.2rem; font-weight: 800; color: var(--leo-navy); display: block; }
+    .impact-label { font-size: 0.7rem; color: var(--mid-gray); text-transform: uppercase; letter-spacing: 0.5px; }
+    .volunteer-cta { background: linear-gradient(135deg, var(--leo-navy-dark), var(--leo-navy), #0E4D5D); border-radius: var(--radius-lg); padding: 60px; text-align: center; color: var(--white); }
+    .volunteer-cta h2 { color: var(--white); margin-bottom: 16px; }
+    .volunteer-cta p { color: rgba(255,255,255,0.75); margin-bottom: 32px; font-size: 1.05rem; }
+    .volunteer-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin: 40px 0; }
+    .vol-step { text-align: center; }
+    .vol-step-num { width: 48px; height: 48px; border-radius: 50%; background: var(--leo-gold); color: var(--leo-navy-dark); font-size: 1.3rem; font-weight: 900; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; }
+    .vol-step-title { color: var(--white); font-weight: 700; margin-bottom: 6px; }
+    .vol-step-desc { color: rgba(255,255,255,0.65); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-brand">
+          <div class="nav-logo"><img src="assets/images/leo-logo.jpg" alt="Leo Club of Cumilla Victorians Logo" /></div>
+          <div class="nav-brand-text">
+            <span class="nav-brand-title">Leo Club of Cumilla Victorians</span>
+            <span class="nav-brand-sub">District 315-B3 · Bangladesh</span>
+          </div>
+        </a>
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="activities.html" class="nav-link active">Activities</a></li>
+          <li><a href="member-portal.html" class="nav-link">Members</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a href="member-portal.html" class="nav-btn-login">Log In</a>
+          <a href="member-portal.html#register" class="nav-btn-join">Join Leo</a>
+          <button class="hamburger"><span></span><span></span><span></span></button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html" class="breadcrumb-item">Home</a>
+        <span class="breadcrumb-sep">›</span>
+        <span class="breadcrumb-item active">Activities & Projects</span>
+      </div>
+      <h1 class="page-hero-title" style="margin-top:16px;">Our Activities & Projects</h1>
+      <p class="page-hero-desc">From tree plantations and childhood cancer awareness to digital safety and youth education — explore our community service work across Cumilla.</p>
+    </div>
+  </section>
+
+  <!-- IMPACT STATS BAR -->
+  <section class="stats-section" style="padding:50px 0;">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item fade-in"><span class="stat-icon">📋</span><span class="stat-value" data-count="15" data-suffix="+">0</span><span class="stat-label">Projects Completed</span></div>
+        <div class="stat-item fade-in"><span class="stat-icon">👤</span><span class="stat-value" data-count="50" data-suffix="+">0</span><span class="stat-label">Active Leos</span></div>
+        <div class="stat-item fade-in"><span class="stat-icon">❤️</span><span class="stat-value" data-count="1500" data-suffix="+">0</span><span class="stat-label">Lives Touched</span></div>
+        <div class="stat-item fade-in"><span class="stat-icon">🏆</span><span class="stat-value" data-count="12" data-suffix="">0</span><span class="stat-label">Awards Received</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILTER + PROJECTS -->
+  <section class="section-pad">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-label">Service Impact</span>
+        <h2 class="section-title">All Projects & Initiatives</h2>
+        <p class="section-desc">Browse through our completed and ongoing community service projects, filtered by category.</p>
+        <div class="section-divider"></div>
+      </div>
+      <div class="filter-bar fade-in">
+        <button class="filter-btn active" data-filter="all">🌟 All Activities</button>
+        <button class="filter-btn" data-filter="health">🎗️ Health &amp; Awareness</button>
+        <button class="filter-btn" data-filter="education">📚 Education &amp; Digital Safety</button>
+        <button class="filter-btn" data-filter="environment">🌱 Environment</button>
+        <button class="filter-btn" data-filter="leadership">🦁 Leadership &amp; Meetings</button>
+      </div>
+      <div class="projects-grid">
+        <div class="project-card fade-in" data-category="education" data-activity-id="digital-safety">
+          <div class="project-banner" style="background:linear-gradient(to top, rgba(47,17,14,0.85), rgba(47,17,14,0.1)), url('assets/images/real-digital-safety.jpg') center/cover no-repeat;">
+            <span class="project-tag">🌐 Digital Safety</span>
+          </div>
+          <div class="project-body">
+            <div class="project-date">📅 29 October 2026 · October Service Week 2026</div>
+            <h4 class="project-title">Digital Safety &amp; Awareness Campaign</h4>
+            <p class="project-desc"><strong>Venue:</strong> Comilla Victoria Collegiate School. Raising awareness among students on responsible internet use, online privacy, personal information protection, and recognizing cyber risks. <em>Think Before You Click. Stay Safe, Stay Smart.</em></p>
+            <div class="project-impact">
+              <div class="impact-item"><span class="impact-value">School</span><span class="impact-label">Outreach</span></div>
+              <div class="impact-item"><span class="impact-value">Oct 29</span><span class="impact-label">2026</span></div>
+              <div class="impact-item"><span class="impact-value">🌐</span><span class="impact-label">Digital Safety</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="project-card fade-in" data-category="health" data-activity-id="cancer-awareness">
+          <div class="project-banner" style="background:linear-gradient(to top, rgba(47,17,14,0.85), rgba(47,17,14,0.1)), url('assets/images/real-cancer-awareness.jpg') center/cover no-repeat;">
+            <span class="project-tag">🎗️ Health &amp; Awareness</span>
+          </div>
+          <div class="project-body">
+            <div class="project-date">📅 28 October 2026 · October Service Week 2026</div>
+            <h4 class="project-title">Children’s Cancer Awareness Program</h4>
+            <p class="project-desc"><strong>Venue:</strong> Bakhrabad Gas Adarsha Bidyalaya. Promoting early recognition, timely medical care, compassion, and solidarity with every young fighter. <em>Together, We Raise Awareness. Together, We Spread Hope.</em></p>
+            <div class="project-impact">
+              <div class="impact-item"><span class="impact-value">Hope</span><span class="impact-label">&amp; Support</span></div>
+              <div class="impact-item"><span class="impact-value">Oct 28</span><span class="impact-label">2026</span></div>
+              <div class="impact-item"><span class="impact-value">🎗️</span><span class="impact-label">Awareness</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="project-card fade-in" data-category="education" data-activity-id="education-materials">
+          <div class="project-banner" style="background:linear-gradient(to top, rgba(47,17,14,0.85), rgba(47,17,14,0.1)), url('assets/images/real-education-materials.jpg') center/cover no-repeat;">
+            <span class="project-tag">📚 Education</span>
+          </div>
+          <div class="project-body">
+            <div class="project-date">📅 28 October 2026 · October Service Week 2026</div>
+            <h4 class="project-title">Education Materials Distribution</h4>
+            <p class="project-desc"><strong>Venue:</strong> Bakhrabad Gas Adarsha Bidyalaya. Extending a helping hand to young learners by distributing notebooks, pens, pencils, and books — nurturing ambitions and reminding students that their dreams matter.</p>
+            <div class="project-impact">
+              <div class="impact-item"><span class="impact-value">Books</span><span class="impact-label">&amp; Supplies</span></div>
+              <div class="impact-item"><span class="impact-value">Oct 28</span><span class="impact-label">2026</span></div>
+              <div class="impact-item"><span class="impact-value">📖</span><span class="impact-label">Education</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="project-card fade-in" data-category="environment" data-activity-id="tree-plantation">
+          <div class="project-banner" style="background:linear-gradient(to top, rgba(47,17,14,0.85), rgba(47,17,14,0.1)), url('assets/images/real-tree-plantation.jpg') center/cover no-repeat;">
+            <span class="project-tag">🌱 Environment</span>
+          </div>
+          <div class="project-body">
+            <div class="project-date">📅 27 October 2026 · October Service Week 2026</div>
+            <h4 class="project-title">Tree Plantation &amp; Tree Distribution Program</h4>
+            <p class="project-desc"><strong>Venue:</strong> Comilla Victoria Collegiate School. Planting trees and distributing saplings to promote environmental awareness and inspire school students to become caretakers of a greener, sustainable tomorrow.</p>
+            <div class="project-impact">
+              <div class="impact-item"><span class="impact-value">Green</span><span class="impact-label">Future</span></div>
+              <div class="impact-item"><span class="impact-value">Oct 27</span><span class="impact-label">2026</span></div>
+              <div class="impact-item"><span class="impact-value">🌱</span><span class="impact-label">Saplings</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="project-card fade-in" data-category="education" data-activity-id="knowledge-quest">
+          <div class="project-banner" style="background:linear-gradient(to top, rgba(47,17,14,0.85), rgba(47,17,14,0.1)), url('assets/images/real-knowledge-quest.jpg') center/cover no-repeat;">
+            <span class="project-tag">📚 Youth Competition</span>
+          </div>
+          <div class="project-body">
+            <div class="project-date">📅 20 September 2026 · Grand Award Ceremony</div>
+            <h4 class="project-title">Leo Youth Knowledge Quest 2026</h4>
+            <p class="project-desc"><strong>Venue:</strong> Bakhrabad Gas Adarsha Bidyalaya. Dedicated to <em>"Empowering Young Minds Through Knowledge"</em>, achieving the highest participant turnout in club history with enthusiastic support from the Headteacher, teachers, and Leo members.</p>
+            <div class="project-impact">
+              <div class="impact-item"><span class="impact-value">Record</span><span class="impact-label">Turnout</span></div>
+              <div class="impact-item"><span class="impact-value">Sep 20</span><span class="impact-label">2026</span></div>
+              <div class="impact-item"><span class="impact-value">🏆</span><span class="impact-label">Awards</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="project-card fade-in" data-category="leadership" data-activity-id="monthly-meeting">
+          <div class="project-banner" style="background:linear-gradient(to top, rgba(47,17,14,0.85), rgba(47,17,14,0.1)), url('assets/images/real-monthly-meeting.jpg') center/cover no-repeat;">
+            <span class="project-tag">🦁 Leadership &amp; Induction</span>
+          </div>
+          <div class="project-body">
+            <div class="project-date">📅 Leoistic Year 2026–27</div>
+            <h4 class="project-title">1st Regular Monthly Meeting &amp; New Member Induction</h4>
+            <p class="project-desc">Presided by President <strong>Leo Md. Abu Talha Sheyam</strong>, graced by Charter President <strong>Leo MD Saikat Hassan Hredoy</strong>, conducted by Secretary <strong>Leo Tanvir Mustakim</strong> &amp; Treasurer <strong>Leo Sajjad Samir</strong>, with virtual guests MD President <strong>Leo Md. Shawon Alamin</strong>, District President <strong>Leo RJ Rajib Chandra Sarkar</strong> &amp; District Treasurer <strong>Leo Raihana Akter Smrity</strong>.</p>
+            <div class="project-impact">
+              <div class="impact-item"><span class="impact-value">2026–27</span><span class="impact-label">Leo Year</span></div>
+              <div class="impact-item"><span class="impact-value">Pledge</span><span class="impact-label">Induction</span></div>
+              <div class="impact-item"><span class="impact-value">🦁</span><span class="impact-label">District 315-B3</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOLUNTEER CTA -->
+  <section class="section-pad bg-light">
+    <div class="container">
+      <div class="volunteer-cta fade-in">
+        <h2>Become a Leo Volunteer</h2>
+        <p>Ready to serve your community and develop leadership skills? Join the Leo Club of Cumilla Victorians and make a real difference.</p>
+        <div class="volunteer-steps">
+          <div class="vol-step"><div class="vol-step-num">1</div><div class="vol-step-title">Register Online</div><div class="vol-step-desc">Fill out your member registration form on our portal</div></div>
+          <div class="vol-step"><div class="vol-step-num">2</div><div class="vol-step-title">Get Approved</div><div class="vol-step-desc">Our admins review and approve your membership within 48 hours</div></div>
+          <div class="vol-step"><div class="vol-step-num">3</div><div class="vol-step-title">Join Projects</div><div class="vol-step-desc">Browse and sign up for upcoming events and volunteer drives</div></div>
+          <div class="vol-step"><div class="vol-step-num">4</div><div class="vol-step-title">Make Impact</div><div class="vol-step-desc">Serve, lead, and earn recognition as an official Leo member</div></div>
+        </div>
+        <a href="member-portal.html#register" class="btn btn-primary btn-lg">🦁 Join As a Leo →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo"><div class="footer-logo-icon" style="background:var(--white);overflow:hidden;"><img src="assets/images/leo-logo.jpg" alt="Leo Club of Cumilla Victorians Logo" /></div><div class="footer-logo-name">Leo Club of Cumilla Victorians</div></div>
+          <p class="footer-desc">A youth service organization under Lions Clubs International.</p>
+          <div class="district-badge">🌐 District 315-B3 · Multiple District 315 Bangladesh</div>
+        </div>
+        <div><div class="footer-heading">Quick Links</div><ul class="footer-links"><li><a href="index.html" class="footer-link">Home</a></li><li><a href="about.html" class="footer-link">About</a></li><li><a href="activities.html" class="footer-link">Activities</a></li><li><a href="member-portal.html" class="footer-link">Members</a></li></ul></div>
+        <div><div class="footer-heading">Causes</div><ul class="footer-links"><li><a href="activities.html" class="footer-link">🌳 Environment</a></li><li><a href="activities.html" class="footer-link">🎗️ Health &amp; Awareness</a></li><li><a href="activities.html" class="footer-link">📚 Education</a></li><li><a href="activities.html" class="footer-link">🌐 Digital Safety</a></li></ul></div>
+        <div><div class="footer-heading">Contact</div><div class="footer-contact"><div class="footer-contact-item"><span class="contact-icon">📧</span><div class="contact-info"><div class="contact-label">Email &amp; WhatsApp</div><div class="contact-value">leoclubofcumillavictorians@gmail.com<br>WhatsApp: 01626629696</div></div></div></div></div>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,0.08);"><div class="container"><div class="footer-bottom"><span class="footer-bottom-text">© 2026 Leo Club of Cumilla Victorians · Lions Clubs International District 315-B3 Bangladesh</span></div></div></div>
+  </footer>
+  <button class="scroll-top">↑</button>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/activities-data.js"></script>
+  <script>
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.project-card').forEach(card => {
+          card.style.display = (filter === 'all' || card.dataset.category === filter) ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>

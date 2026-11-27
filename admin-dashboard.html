@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | Leo Club of Cumilla Victorians</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    body { background: #F0F2F7; }
+
+    /* ---- ADMIN LOGIN ---- */
+    .admin-login-wrap {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, var(--leo-navy-dark), var(--leo-navy), #0E4D5D);
+      padding: 20px;
+    }
+    .admin-login-box {
+      background: var(--white); border-radius: var(--radius-xl);
+      padding: 48px; width: 100%; max-width: 440px;
+      box-shadow: var(--shadow-lg); text-align: center;
+    }
+    .admin-login-logo { font-size: 3rem; margin-bottom: 12px; }
+    .admin-login-title { font-size: 1.5rem; margin-bottom: 4px; }
+    .admin-login-sub { color: var(--mid-gray); font-size: 0.88rem; margin-bottom: 32px; }
+    .admin-badge { display: inline-block; background: rgba(220,53,69,0.1); color: var(--danger); border: 1px solid rgba(220,53,69,0.3); padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; margin-bottom: 24px; }
+
+    /* ---- ADMIN LAYOUT ---- */
+    .admin-layout { display: none; min-height: 100vh; }
+    .admin-layout.active { display: flex; }
+    .admin-sidebar {
+      width: 260px; background: var(--leo-navy-dark); flex-shrink: 0;
+      display: flex; flex-direction: column; position: fixed; top: 0; left: 0; bottom: 0;
+      overflow-y: auto; z-index: 100; transition: var(--transition);
+    }
+    .admin-sidebar-brand {
+      padding: 24px 20px; border-bottom: 1px solid rgba(255,255,255,0.08);
+      display: flex; align-items: center; gap: 12px;
+    }
+    .admin-sidebar-logo { width: 40px; height: 40px; border-radius: 50%; background: var(--leo-gold); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; font-weight: 900; color: var(--leo-navy-dark); flex-shrink: 0; }
+    .admin-sidebar-name { color: var(--white); font-size: 0.9rem; font-weight: 700; line-height: 1.2; }
+    .admin-sidebar-role { color: var(--leo-gold); font-size: 0.7rem; font-weight: 600; }
+    .admin-nav { padding: 20px 12px; flex: 1; }
+    .admin-nav-label { color: rgba(255,255,255,0.3); font-size: 0.65rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 0 8px; margin: 20px 0 8px; }
+    .admin-nav-item {
+      display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+      border-radius: var(--radius-sm); color: rgba(255,255,255,0.7);
+      font-size: 0.88rem; font-weight: 500; cursor: pointer; transition: var(--transition);
+      text-decoration: none; margin-bottom: 2px;
+    }
+    .admin-nav-item:hover, .admin-nav-item.active { background: rgba(255,255,255,0.1); color: var(--white); }
+    .admin-nav-item.active { background: rgba(255,200,46,0.15); color: var(--leo-gold); }
+    .admin-nav-icon { font-size: 1rem; width: 20px; text-align: center; }
+    .admin-nav-badge { margin-left: auto; background: var(--danger); color: var(--white); font-size: 0.65rem; font-weight: 700; padding: 2px 7px; border-radius: 10px; }
+    .admin-sidebar-footer { padding: 16px 12px; border-top: 1px solid rgba(255,255,255,0.08); }
+    .admin-main { margin-left: 260px; flex: 1; display: flex; flex-direction: column; min-height: 100vh; }
+    .admin-topbar {
+      background: var(--white); padding: 0 28px; height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--light-gray); position: sticky; top: 0; z-index: 50;
+      box-shadow: var(--shadow-sm);
+    }
+    .admin-topbar-left { display: flex; align-items: center; gap: 12px; }
+    .admin-topbar-title { font-size: 1rem; font-weight: 700; color: var(--leo-navy); }
+    .admin-topbar-right { display: flex; align-items: center; gap: 14px; }
+    .topbar-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--leo-navy); display: flex; align-items: center; justify-content: center; font-size: 0.9rem; font-weight: 800; color: var(--white); cursor: pointer; }
+    .admin-content { padding: 28px; flex: 1; }
+    .admin-page { display: none; }
+    .admin-page.active { display: block; }
+
+    /* ---- STAT CARDS ---- */
+    .admin-stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 28px; }
+    .admin-stat-card {
+      background: var(--white); border-radius: var(--radius-md);
+      padding: 24px; border: 1px solid var(--light-gray);
+      display: flex; align-items: center; gap: 16px;
+      box-shadow: var(--shadow-sm); transition: var(--transition);
+    }
+    .admin-stat-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .admin-stat-icon-box {
+      width: 52px; height: 52px; border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0;
+    }
+    .admin-stat-info { flex: 1; }
+    .admin-stat-value { font-size: 1.8rem; font-weight: 900; color: var(--leo-navy); line-height: 1; display: block; }
+    .admin-stat-label { color: var(--mid-gray); font-size: 0.8rem; margin-top: 4px; }
+    .admin-stat-trend { font-size: 0.75rem; font-weight: 700; margin-top: 4px; }
+    .trend-up { color: var(--success); }
+    .trend-down { color: var(--danger); }
+
+    /* ---- DATA TABLE ---- */
+    .admin-table-wrap { background: var(--white); border-radius: var(--radius-md); border: 1px solid var(--light-gray); overflow: hidden; box-shadow: var(--shadow-sm); }
+    .admin-table-header { padding: 20px 24px; border-bottom: 1px solid var(--light-gray); display: flex; align-items: center; justify-content: space-between; }
+    .admin-table-title { font-size: 1rem; font-weight: 700; color: var(--leo-navy); }
+    table { width: 100%; border-collapse: collapse; }
+    thead th { background: var(--off-white); padding: 12px 16px; text-align: left; font-size: 0.75rem; font-weight: 700; color: var(--mid-gray); text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid var(--light-gray); }
+    tbody td { padding: 14px 16px; border-bottom: 1px solid var(--light-gray); font-size: 0.88rem; color: var(--text-dark); vertical-align: middle; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--off-white); }
+    .member-name-cell { display: flex; align-items: center; gap: 10px; }
+    .member-mini-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--leo-navy); display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 800; color: var(--white); flex-shrink: 0; }
+    .table-name { font-weight: 600; }
+    .table-sub { font-size: 0.75rem; color: var(--mid-gray); }
+    .table-actions { display: flex; gap: 6px; }
+    .action-btn { padding: 5px 12px; border-radius: var(--radius-sm); font-size: 0.75rem; font-weight: 700; cursor: pointer; transition: var(--transition); border: 1px solid; }
+    .action-approve { background: rgba(40,167,69,0.1); color: var(--success); border-color: rgba(40,167,69,0.3); }
+    .action-approve:hover { background: var(--success); color: var(--white); }
+    .action-reject { background: rgba(220,53,69,0.1); color: var(--danger); border-color: rgba(220,53,69,0.3); }
+    .action-reject:hover { background: var(--danger); color: var(--white); }
+    .action-view { background: rgba(0,45,98,0.1); color: var(--leo-navy); border-color: rgba(0,45,98,0.2); }
+    .action-view:hover { background: var(--leo-navy); color: var(--white); }
+    .action-edit { background: rgba(255,200,46,0.15); color: var(--leo-gold-dark); border-color: rgba(255,200,46,0.3); }
+    .action-edit:hover { background: var(--leo-gold); color: var(--leo-navy-dark); }
+
+    /* ---- CHARTS PLACEHOLDER ---- */
+    .charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 28px; }
+    .chart-card { background: var(--white); border-radius: var(--radius-md); padding: 24px; border: 1px solid var(--light-gray); box-shadow: var(--shadow-sm); }
+    .chart-title { font-size: 0.95rem; font-weight: 700; color: var(--leo-navy); margin-bottom: 20px; }
+    .bar-chart { display: flex; align-items: flex-end; gap: 8px; height: 120px; }
+    .bar-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .bar { width: 100%; background: var(--leo-navy); border-radius: 4px 4px 0 0; min-height: 10px; transition: var(--transition); }
+    .bar:hover { background: var(--leo-gold); }
+    .bar-label { font-size: 0.65rem; color: var(--mid-gray); text-align: center; }
+    .pie-placeholder { width: 120px; height: 120px; border-radius: 50%; background: conic-gradient(var(--danger) 0% 35%, #E74C3C 35% 60%, #C0392B 60% 75%, #922B21 75% 88%, #7B241C 88% 95%, #641E16 95% 100%); margin: 0 auto 16px; }
+    .pie-legend { display: flex; flex-direction: column; gap: 8px; }
+    .legend-item { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; }
+    .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .recent-activity { display: flex; flex-direction: column; gap: 12px; }
+    .activity-item { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: var(--radius-sm); background: var(--off-white); }
+    .activity-icon-wrap { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+    .activity-text { flex: 1; font-size: 0.85rem; }
+    .activity-time { color: var(--mid-gray); font-size: 0.75rem; white-space: nowrap; }
+    @media(max-width:1024px) { .admin-sidebar{width:220px;} .admin-main{margin-left:220px;} .charts-grid{grid-template-columns:1fr;} }
+    @media(max-width:768px) { .admin-sidebar{transform:translateX(-100%);} .admin-sidebar.open{transform:translateX(0);} .admin-main{margin-left:0;} .admin-stat-grid{grid-template-columns:1fr 1fr;} }
+  </style>
+</head>
+<body>
+
+  <!-- ADMIN / MODERATOR LOGIN (PERSONAL GMAIL) -->
+  <div class="admin-login-wrap" id="adminLoginWrap">
+    <div class="admin-login-box">
+      <div class="admin-login-logo"><img src="assets/images/leo-logo.jpg" alt="Leo Club of Cumilla Victorians Logo" style="width:84px;height:84px;border-radius:50%;object-fit:cover;margin:0 auto;border:3px solid var(--leo-gold);background:var(--white);" /></div>
+      <h2 class="admin-login-title">Admin &amp; Moderator Portal</h2>
+      <p class="admin-login-sub">Leo Club of Cumilla Victorians · Personal Gmail Access</p>
+      <div class="admin-badge">🔒 Authorized Personal Gmail Administrators &amp; Moderators</div>
+      <div id="adminLoginError" style="display:none;background:rgba(220,53,69,0.1);color:var(--danger);border:1px solid rgba(220,53,69,0.3);padding:10px 14px;border-radius:var(--radius-sm);font-size:0.85rem;font-weight:600;margin-bottom:16px;text-align:left;"></div>
+      <div id="adminLoginSuccess" style="display:none;background:rgba(21,128,61,0.1);color:var(--success);border:1px solid rgba(21,128,61,0.3);padding:10px 14px;border-radius:var(--radius-sm);font-size:0.85rem;font-weight:600;margin-bottom:16px;text-align:left;"></div>
+
+      <form id="adminSignInForm" style="display:flex;flex-direction:column;gap:16px;text-align:left;" onsubmit="handleAdminLogin(event)">
+        <div class="form-group">
+          <label class="form-label-light">Personal Gmail Address *</label>
+          <input type="email" id="adminEmailInput" class="form-control-light" placeholder="yourname@gmail.com" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label-light">Password *</label>
+          <input type="password" id="adminPasswordInput" class="form-control-light" placeholder="Enter password" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label-light">Role</label>
+          <select id="adminRoleSelect" class="form-control-light">
+            <option>Administrator</option>
+            <option>Moderator</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg" style="justify-content:center;">🔑 Sign In with Gmail</button>
+      </form>
+      <div style="display:flex;align-items:center;gap:10px;margin:14px 0;color:var(--mid-gray);font-size:0.78rem;">
+        <span style="flex:1;height:1px;background:var(--light-gray);"></span>
+        <span>OR</span>
+        <span style="flex:1;height:1px;background:var(--light-gray);"></span>
+      </div>
+      <button type="button" onclick="startGoogleAdminSignIn()" class="btn btn-lg" style="width:100%;justify-content:center;gap:10px;background:#fff;color:#1e293b;border:1.5px solid #cbd5e1;font-weight:700;">
+        <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/></svg>
+        Continue with Google (Gmail + Phone OTP)
+      </button>
+      <p style="margin-top:16px;font-size:0.82rem;color:var(--mid-gray);text-align:center;"><a href="member-portal.html" style="color:var(--leo-navy);font-weight:600;">Member Portal</a> · <a href="index.html" style="color:var(--leo-navy);">← Back to Club Website</a></p>
+    </div>
+  </div>
+
+  <!-- ADMIN DASHBOARD LAYOUT -->
+  <div class="admin-layout" id="adminLayout">
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-brand">
+        <div class="admin-sidebar-logo" style="background:var(--white);overflow:hidden;"><img src="assets/images/leo-logo.jpg" alt="Leo Club of Cumilla Victorians Logo" /></div>
+        <div>
+          <div class="admin-sidebar-name">Leo Cumilla Victorians</div>
+          <div class="admin-sidebar-role">Admin Dashboard</div>
+        </div>
+      </div>
+      <nav class="admin-nav">
+        <div class="admin-nav-label">Main</div>
+        <a class="admin-nav-item active" onclick="showPage('dashboard',this)"><span class="admin-nav-icon">📊</span> Overview</a>
+        <a class="admin-nav-item" onclick="showPage('members',this)"><span class="admin-nav-icon">👥</span> Members <span class="admin-nav-badge">5</span></a>
+        <a class="admin-nav-item" onclick="showPage('events',this)"><span class="admin-nav-icon">📅</span> Events</a>
+        <a class="admin-nav-item" onclick="showPage('volunteers',this)"><span class="admin-nav-icon">🤝</span> Volunteers</a>
+        <div class="admin-nav-label">Management</div>
+        <a class="admin-nav-item" onclick="showPage('announcements',this)"><span class="admin-nav-icon">📢</span> Announcements</a>
+        <a class="admin-nav-item" onclick="showPage('attendance',this)"><span class="admin-nav-icon">✅</span> Attendance</a>
+        <a class="admin-nav-item" onclick="showPage('reports',this)"><span class="admin-nav-icon">📈</span> Reports</a>
+        <div class="admin-nav-label">Settings</div>
+        <a class="admin-nav-item" onclick="showPage('settings',this)"><span class="admin-nav-icon">⚙️</span> Club Settings</a>
+        <a class="admin-nav-item" href="index.html"><span class="admin-nav-icon">🌐</span> View Website</a>
+      </nav>
+      <div class="admin-sidebar-footer">
+        <a class="admin-nav-item" onclick="adminLogout()" style="color:rgba(255,100,100,0.8)"><span class="admin-nav-icon">🚪</span> Sign Out</a>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="admin-main">
+      <!-- TOPBAR -->
+      <div class="admin-topbar">
+        <div class="admin-topbar-left">
+          <button class="admin-sidebar-toggle" style="background:none;padding:4px;display:none;" onclick="document.querySelector('.admin-sidebar').classList.toggle('open')">☰</button>
+          <span class="admin-topbar-title" id="pageTitle">📊 Dashboard Overview</span>
+        </div>
+        <div class="admin-topbar-right">
+          <span style="font-size:0.8rem;color:var(--mid-gray);">Welcome, <strong style="color:var(--leo-navy);">Admin</strong></span>
+          <span class="badge badge-green" style="font-size:0.7rem;">Online</span>
+          <div class="topbar-avatar">A</div>
+        </div>
+      </div>
+
+      <div class="admin-content">
+
+        <!-- DASHBOARD PAGE -->
+        <div class="admin-page active" id="page-dashboard">
+          <div class="admin-stat-grid">
+            <div class="admin-stat-card">
+              <div class="admin-stat-icon-box" style="background:rgba(0,45,98,0.1);">👥</div>
+              <div class="admin-stat-info">
+                <span class="admin-stat-value" id="overviewActiveCount">0</span>
+                <span class="admin-stat-label">Active Leos</span>
+                <span class="admin-stat-trend trend-up">↑ Approved Club Members</span>
+              </div>
+            </div>
+            <div class="admin-stat-card">
+              <div class="admin-stat-icon-box" style="background:rgba(255,193,7,0.15);">⏳</div>
+              <div class="admin-stat-info">
+                <span class="admin-stat-value" id="overviewPendingCount" style="color:var(--leo-gold-dark);">0</span>
+                <span class="admin-stat-label">Pending Approvals</span>
+                <span class="admin-stat-trend" style="color:var(--leo-gold-dark);">Action Required</span>
+              </div>
+            </div>
+            <div class="admin-stat-card">
+              <div class="admin-stat-icon-box" style="background:rgba(40,167,69,0.1);">📋</div>
+              <div class="admin-stat-info">
+                <span class="admin-stat-value" style="color:var(--success);" data-count="15">0</span>
+                <span class="admin-stat-label">Projects Completed</span>
+                <span class="admin-stat-trend trend-up">↑ October Service Week</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- RECENT ACTIVITY + PENDING MEMBERS -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+            <div class="chart-card">
+              <div class="chart-title">🕐 Recent Activity</div>
+              <div class="recent-activity">
+                <div class="activity-item"><div class="activity-icon-wrap" style="background:rgba(40,167,69,0.1);">✅</div><div class="activity-text"><strong>New member approved:</strong> Farhan Islam · Leo-CV-2026-152</div><span class="activity-time">2m ago</span></div>
+                <div class="activity-item"><div class="activity-icon-wrap" style="background:rgba(14,77,93,0.12);">🌐</div><div class="activity-text"><strong>Digital Safety Campaign</strong> completed at Comilla Victoria Collegiate School</div><span class="activity-time">Oct 29</span></div>
+                <div class="activity-item"><div class="activity-icon-wrap" style="background:rgba(255,200,46,0.15);">🎗️</div><div class="activity-text"><strong>Children’s Cancer Awareness Program</strong> held at Bakhrabad Gas Adarsha Bidyalaya</div><span class="activity-time">Oct 28</span></div>
+                <div class="activity-item"><div class="activity-icon-wrap" style="background:rgba(0,45,98,0.1);">📅</div><div class="activity-text"><strong>Event created:</strong> Winter Tree Plantation Drive — Dec 18, 2026</div><span class="activity-time">1d ago</span></div>
+                <div class="activity-item"><div class="activity-icon-wrap" style="background:rgba(23,162,184,0.1);">👤</div><div class="activity-text"><strong>5 new applications</strong> received — pending admin review</div><span class="activity-time">2d ago</span></div>
+              </div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-title">⏳ Pending Member Approvals <span class="admin-nav-badge" style="font-size:0.75rem;padding:3px 8px;">5</span></div>
+              <div class="recent-activity">
+                <div class="activity-item" style="justify-content:space-between;flex-wrap:wrap;gap:8px;"><div style="display:flex;align-items:center;gap:10px;"><div class="member-mini-avatar" style="width:36px;height:36px;">R</div><div><div style="font-size:0.85rem;font-weight:600;">Rafiq Ahmed</div><div style="font-size:0.75rem;color:var(--mid-gray);">📅 Applied: Nov 24, 2026</div></div></div><div style="display:flex;gap:6px;"><button class="action-btn action-approve">✓ Approve</button><button class="action-btn action-reject">✗ Reject</button></div></div>
+                <div class="activity-item" style="justify-content:space-between;flex-wrap:wrap;gap:8px;"><div style="display:flex;align-items:center;gap:10px;"><div class="member-mini-avatar">N</div><div><div style="font-size:0.85rem;font-weight:600;">Nadia Islam</div><div style="font-size:0.75rem;color:var(--mid-gray);">📅 Applied: Nov 23, 2026</div></div></div><div style="display:flex;gap:6px;"><button class="action-btn action-approve">✓ Approve</button><button class="action-btn action-reject">✗ Reject</button></div></div>
+                <div class="activity-item" style="justify-content:space-between;flex-wrap:wrap;gap:8px;"><div style="display:flex;align-items:center;gap:10px;"><div class="member-mini-avatar">T</div><div><div style="font-size:0.85rem;font-weight:600;">Tahsin Hossain</div><div style="font-size:0.75rem;color:var(--mid-gray);">📅 Applied: Nov 22, 2026</div></div></div><div style="display:flex;gap:6px;"><button class="action-btn action-approve">✓ Approve</button><button class="action-btn action-reject">✗ Reject</button></div></div>
+                <a class="btn btn-outline-navy btn-sm" onclick="showPage('members',null)" style="margin-top:12px;display:inline-flex;">View All Pending →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MEMBERS PAGE -->
+        <div class="admin-page" id="page-members">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px;">
+            <div>
+              <h3 style="margin-bottom:4px;">👥 Member Management</h3>
+              <p style="font-size:0.88rem;">Review pending applications and manage all Leo Club of Cumilla Victorians members.</p>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <input type="text" id="memberSearchInput" class="form-control-light" placeholder="🔍 Search members..." style="width:220px;" oninput="syncAdminTables()" />
+              <select id="memberStatusFilter" class="form-control-light" style="width:170px;" onchange="syncAdminTables()">
+                <option value="all">All Members</option>
+                <option value="Active">Active (Approved)</option>
+                <option value="Pending Approval">Pending Approval</option>
+                <option value="Declined">Declined</option>
+              </select>
+              <button class="btn btn-primary btn-sm" onclick="document.getElementById('addMemberBox').classList.toggle('hidden')">+ Add Member</button>
+            </div>
+          </div>
+
+          <!-- ADD MEMBER INLINE FORM -->
+          <form id="addMemberBox" class="hidden" style="background:var(--white);border-radius:var(--radius-md);padding:24px;border:1px solid var(--light-gray);margin-bottom:24px;display:flex;flex-direction:column;gap:14px;" onsubmit="handleAdminAddMember(event)">
+            <h4 style="color:var(--leo-navy);">➕ Add New Club Member</h4>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label-light">First Name *</label><input type="text" id="admFirstName" class="form-control-light" required /></div>
+              <div class="form-group"><label class="form-label-light">Last Name *</label><input type="text" id="admLastName" class="form-control-light" required /></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label-light">Email *</label><input type="email" id="admEmail" class="form-control-light" required /></div>
+              <div class="form-group"><label class="form-label-light">Mobile</label><input type="tel" id="admMobile" class="form-control-light" placeholder="+880 1XXX-XXXXXX" /></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label-light">Role / Designation</label><input type="text" id="admRole" class="form-control-light" value="Leo Member" required /></div>
+              <div class="form-group"><label class="form-label-light">Institution &amp; Area</label><input type="text" id="admInst" class="form-control-light" placeholder="e.g. CCNUST, Kotbari" required /></div>
+            </div>
+            <div style="display:flex;gap:10px;justify-content:flex-end;">
+              <button type="button" class="btn btn-sm" style="background:var(--light-gray);" onclick="document.getElementById('addMemberBox').classList.add('hidden')">Cancel</button>
+              <button type="submit" class="btn btn-primary btn-sm">✓ Save as Active Member</button>
+            </div>
+          </form>
+
+          <!-- PENDING APPROVALS SECTION -->
+          <div class="admin-table-wrap" style="margin-bottom:24px;border-left:4px solid var(--leo-gold-dark);">
+            <div class="admin-table-header">
+              <span class="admin-table-title">⏳ Pending Member Approvals <span class="admin-nav-badge" style="margin-left:8px;font-size:0.75rem;padding:2px 8px;">0</span></span>
+              <span style="font-size:0.8rem;color:var(--mid-gray);">Approve to add to the official Club Member List</span>
+            </div>
+            <div id="pendingApprovalsList" style="padding:16px 24px;"></div>
+          </div>
+
+          <!-- ALL MEMBERS TABLE -->
+          <div class="admin-table-wrap">
+            <div class="admin-table-header">
+              <span class="admin-table-title" id="allMembersTitle">All Members (0)</span>
+              <button class="btn btn-sm" onclick="exportMembersCsv()" style="background:var(--off-white);color:var(--leo-navy);border:1px solid var(--light-gray);">📥 Export CSV</button>
+            </div>
+            <table>
+              <thead><tr><th>Member</th><th>Member ID</th><th>Role &amp; Institution</th><th>Joined</th><th>Events</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- RECENT ACTIVITIES MANAGEMENT PAGE -->
+        <div class="admin-page" id="page-events">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px;">
+            <div><h3 style="margin-bottom:4px;">📅 Recent Activities &amp; Events</h3><p style="font-size:0.88rem;">Post new club activities or update existing ones. Changes appear live on the homepage &amp; Activities page.</p></div>
+            <button class="btn btn-outline-navy btn-sm" onclick="resetActivityForm()">+ New Activity</button>
+          </div>
+          <div style="background:var(--white);border-radius:var(--radius-md);padding:28px;border:1px solid var(--light-gray);margin-bottom:24px;">
+            <h4 style="margin-bottom:18px;" id="actFormHeading">📝 Post New Recent Activity</h4>
+            <form id="adminActivityForm" style="display:flex;flex-direction:column;gap:14px;" onsubmit="handleSaveActivity(event)">
+              <input type="hidden" id="actEditId" value="" />
+              <div class="form-row">
+                <div class="form-group"><label class="form-label-light">Activity Title *</label><input type="text" id="actTitle" class="form-control-light" placeholder="e.g. Winter Blanket Distribution 2026" required /></div>
+                <div class="form-group"><label class="form-label-light">Category *</label>
+                  <select id="actCategory" class="form-control-light" required>
+                    <option value="education|📚 Education">📚 Education &amp; Digital Safety</option>
+                    <option value="health|🎗️ Health &amp; Awareness">🎗️ Health &amp; Awareness</option>
+                    <option value="environment|🌱 Environment">🌱 Environment</option>
+                    <option value="leadership|🦁 Leadership &amp; Meetings">🦁 Leadership &amp; Meetings</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label class="form-label-light">Date *</label><input type="text" id="actDate" class="form-control-light" placeholder="e.g. 27 November 2026" required /></div>
+                <div class="form-group"><label class="form-label-light">Venue *</label><input type="text" id="actVenue" class="form-control-light" placeholder="e.g. Bakhrabad Gas Adarsha Bidyalaya" required /></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label class="form-label-light">Tagline</label><input type="text" id="actTagline" class="form-control-light" placeholder="e.g. Giving Back, Moving Forward." /></div>
+                <div class="form-group"><label class="form-label-light">Upload Activity Photo (optional)</label><input type="file" id="actImageFile" class="form-control-light" accept="image/*" /></div>
+              </div>
+              <div class="form-group"><label class="form-label-light">Full Activity Details / Writeup *</label><textarea id="actDescription" class="form-control-light" rows="4" placeholder="Write the full activity description..." required></textarea></div>
+              <div style="display:flex;gap:10px;justify-content:flex-end;">
+                <button type="button" class="btn btn-sm" style="background:var(--light-gray);" onclick="resetActivityForm()">Clear</button>
+                <button type="submit" class="btn btn-primary" id="actSubmitBtn">🚀 Post Recent Activity</button>
+              </div>
+            </form>
+          </div>
+          <div class="admin-table-wrap">
+            <div class="admin-table-header"><span class="admin-table-title">Published Activities</span><a href="activities.html" target="_blank" class="btn btn-sm btn-outline-navy">🌐 View Live Page</a></div>
+            <table>
+              <thead><tr><th>Activity Title</th><th>Category</th><th>Date</th><th>Venue</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="adminActivitiesTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ANNOUNCEMENTS PAGE -->
+        <div class="admin-page" id="page-announcements">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px;">
+            <div><h3 style="margin-bottom:4px;">📢 Announcements & Notices</h3><p style="font-size:0.88rem;">Post and manage club-wide notices, circulars, and announcements.</p></div>
+            <button class="btn btn-primary">+ Post Announcement</button>
+          </div>
+          <div style="background:var(--white);border-radius:var(--radius-md);padding:28px;border:1px solid var(--light-gray);margin-bottom:24px;">
+            <h4 style="margin-bottom:20px;">📝 New Announcement</h4>
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div class="form-group"><label class="form-label-light">Title</label><input type="text" class="form-control-light" placeholder="Announcement title..." /></div>
+              <div class="form-row">
+                <div class="form-group"><label class="form-label-light">Category</label><select class="form-control-light"><option>General Notice</option><option>Service Week</option><option>Event</option><option>Achievement</option><option>Urgent</option></select></div>
+                <div class="form-group"><label class="form-label-light">Priority</label><select class="form-control-light"><option>Normal</option><option>High</option><option>Urgent</option></select></div>
+              </div>
+              <div class="form-group"><label class="form-label-light">Message</label><textarea class="form-control-light" rows="4" placeholder="Write your announcement here..."></textarea></div>
+              <button class="btn btn-primary" style="align-self:flex-end;">📢 Publish Announcement</button>
+            </div>
+          </div>
+          <div class="admin-table-wrap">
+            <div class="admin-table-header"><span class="admin-table-title">All Announcements</span></div>
+            <table>
+              <thead><tr><th>Title</th><th>Category</th><th>Posted By</th><th>Date</th><th>Priority</th><th>Actions</th></tr></thead>
+              <tbody>
+                <tr><td><strong>🔥 Membership Drive Now Open! Be a Leo – Be Victorians</strong></td><td><span class="badge badge-gold">Membership</span></td><td>President</td><td>2026–27</td><td><span class="badge badge-red">Urgent</span></td><td><div class="table-actions"><button class="action-btn action-edit">Edit</button><button class="action-btn action-reject">Delete</button></div></td></tr>
+                <tr><td><strong>AGM — January 5, 2027 at Club HQ, 10:00 AM</strong></td><td><span class="badge badge-navy">Official</span></td><td>Secretary</td><td>Nov 18, 2026</td><td><span class="badge badge-navy">Normal</span></td><td><div class="table-actions"><button class="action-btn action-edit">Edit</button><button class="action-btn action-reject">Delete</button></div></td></tr>
+                <tr><td><strong>Cumilla Victorians wins Best Project Award — District Convention 2026</strong></td><td><span class="badge badge-gold">Achievement</span></td><td>President</td><td>Oct 10, 2026</td><td><span class="badge badge-gold">Normal</span></td><td><div class="table-actions"><button class="action-btn action-edit">Edit</button><button class="action-btn action-reject">Delete</button></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- VOLUNTEERS PAGE -->
+        <div class="admin-page" id="page-volunteers">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px;">
+            <div><h3 style="margin-bottom:4px;">🤝 Volunteer Management</h3><p style="font-size:0.88rem;">Assign club members to activities and track service hours.</p></div>
+            <span class="badge badge-gold" id="volTotalHoursBadge" style="font-size:0.85rem;padding:8px 14px;">Total Hours: 0</span>
+          </div>
+          <div style="background:var(--white);border-radius:var(--radius-md);padding:24px;border:1px solid var(--light-gray);margin-bottom:24px;">
+            <h4 style="margin-bottom:16px;">➕ Assign Volunteer to Activity</h4>
+            <form style="display:grid;grid-template-columns:1.2fr 1.2fr 1fr 0.6fr auto;gap:12px;align-items:end;" onsubmit="handleAddVolunteer(event)">
+              <div class="form-group"><label class="form-label-light">Member *</label><select id="volMemberSelect" class="form-control-light" required></select></div>
+              <div class="form-group"><label class="form-label-light">Activity / Program *</label><select id="volActivitySelect" class="form-control-light" required></select></div>
+              <div class="form-group"><label class="form-label-light">Task / Role *</label><input type="text" id="volTask" class="form-control-light" placeholder="e.g. Coordinator / Logistics" required /></div>
+              <div class="form-group"><label class="form-label-light">Hours *</label><input type="number" id="volHours" class="form-control-light" min="1" max="24" value="4" required /></div>
+              <button type="submit" class="btn btn-primary">Assign</button>
+            </form>
+          </div>
+          <div class="admin-table-wrap">
+            <div class="admin-table-header"><span class="admin-table-title">Volunteer Assignments</span></div>
+            <table>
+              <thead><tr><th>Member</th><th>Activity</th><th>Role / Task</th><th>Hours</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="volunteersTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ATTENDANCE PAGE -->
+        <div class="admin-page" id="page-attendance">
+          <div style="margin-bottom:24px;"><h3 style="margin-bottom:4px;">✅ Attendance Tracking</h3><p style="font-size:0.88rem;">Record attendance for Regular Monthly Meetings and Club Activities.</p></div>
+          <div style="background:var(--white);border-radius:var(--radius-md);padding:24px;border:1px solid var(--light-gray);margin-bottom:24px;">
+            <div class="form-row" style="margin-bottom:18px;">
+              <div class="form-group"><label class="form-label-light">Session / Meeting / Activity</label><input type="text" id="attSessionName" class="form-control-light" value="Regular Monthly Meeting — Leoistic Year 2026–27" required /></div>
+              <div class="form-group"><label class="form-label-light">Date</label><input type="date" id="attSessionDate" class="form-control-light" required /></div>
+            </div>
+            <div id="attChecklistGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-bottom:18px;"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+              <span style="font-size:0.85rem;color:var(--mid-gray);" id="attCountSummary">0 Present</span>
+              <button type="button" class="btn btn-primary" onclick="handleSaveAttendance()">💾 Save Attendance Sheet</button>
+            </div>
+          </div>
+          <div class="admin-table-wrap">
+            <div class="admin-table-header"><span class="admin-table-title">Saved Attendance Records</span></div>
+            <table>
+              <thead><tr><th>Session / Event</th><th>Date</th><th>Present</th><th>Total Active</th><th>Recorded By</th></tr></thead>
+              <tbody id="attendanceHistoryTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- REPORTS PAGE -->
+        <div class="admin-page" id="page-reports">
+          <div style="margin-bottom:24px;"><h3 style="margin-bottom:4px;">📈 Reports &amp; Analytics</h3><p style="font-size:0.88rem;">Live club statistics and downloadable CSV reports for District 315-B3 submission.</p></div>
+          <div class="admin-stat-grid" id="reportsSummaryGrid"></div>
+          <div class="admin-table-wrap" style="padding:28px;">
+            <h4 style="margin-bottom:16px;color:var(--leo-navy);">📥 Export Official Reports</h4>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="exportActivitiesCsv()">📊 Download Activity Report (CSV)</button>
+              <button class="btn btn-outline-navy" onclick="exportMembersCsv()">👥 Download Member Roster (CSV)</button>
+              <button class="btn btn-outline-navy" onclick="exportAttendanceCsv()">✅ Download Attendance Report (CSV)</button>
+              <button class="btn btn-outline-navy" onclick="window.print()">🖨️ Print Summary</button>
+            </div>
+          </div>
+        </div>
+        <div class="admin-page" id="page-settings">
+          <div style="margin-bottom:24px;"><h3 style="margin-bottom:4px;">⚙️ Personal Gmail Administrators &amp; Moderators</h3><p style="font-size:0.88rem;">Only signed-in Administrators can assign or remove personal Gmail accounts authorized to manage activities and approve new members.</p></div>
+          <div id="assignAdminCard" style="background:var(--white);border-radius:var(--radius-md);padding:28px;border:1px solid var(--light-gray);margin-bottom:24px;">
+            <h4 style="margin-bottom:16px;">➕ Assign Personal Gmail</h4>
+            <form style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:12px;align-items:end;" onsubmit="addAdminFromSettings(event)">
+              <div class="form-group"><label class="form-label-light">Name</label><input type="text" id="setAdminName" class="form-control-light" placeholder="Full Name" required /></div>
+              <div class="form-group"><label class="form-label-light">Personal Gmail</label><input type="email" id="setAdminEmail" class="form-control-light" placeholder="name@gmail.com" required /></div>
+              <div class="form-group"><label class="form-label-light">Password</label><input type="password" id="setAdminPass" class="form-control-light" placeholder="Min 6 chars" minlength="6" required /></div>
+              <div class="form-group"><label class="form-label-light">Role</label><select id="setAdminRole" class="form-control-light"><option>Administrator</option><option>Moderator</option></select></div>
+              <button type="submit" class="btn btn-primary">Assign</button>
+            </form>
+          </div>
+          <div id="moderatorOnlyNotice" class="hidden" style="background:var(--off-white);border:1px solid var(--light-gray);border-radius:var(--radius-md);padding:16px 20px;margin-bottom:24px;color:var(--mid-gray);font-size:0.88rem;">
+            🔒 You are signed in as a <strong>Moderator</strong>. Only an <strong>Administrator</strong> can assign or remove Gmail admin/moderator accounts.
+          </div>
+          <div class="admin-table-wrap">
+            <div class="admin-table-header"><span class="admin-table-title">Authorized Gmail Accounts</span></div>
+            <table>
+              <thead><tr><th>Name</th><th>Gmail Address</th><th>Role</th><th>Actions</th></tr></thead>
+              <tbody id="adminAccountsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/portal-store.js"></script>
+  <script src="assets/js/activities-data.js"></script>
+  <script src="assets/js/google-otp-auth.js"></script>
+  <script>
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('adminEmailInput').value;
+      const pw = document.getElementById('adminPasswordInput').value;
+      const role = document.getElementById('adminRoleSelect').value;
+      const res = LEO_STORE.loginAdmin(email, pw, role);
+      const errBox = document.getElementById('adminLoginError');
+      if (!res.ok) {
+        errBox.textContent = res.error;
+        errBox.style.display = 'block';
+        return;
+      }
+      errBox.style.display = 'none';
+      openAdminWorkspace(res.admin);
+    }
+
+    function addAdminFromSettings(e) {
+      e.preventDefault();
+      const current = LEO_STORE.getCurrentAdmin();
+      if (!current || current.role !== 'Administrator') {
+        alert('Only a signed-in Administrator can assign new Gmail accounts.');
+        return;
+      }
+      const res = LEO_STORE.addAdmin({
+        name: document.getElementById('setAdminName').value,
+        email: document.getElementById('setAdminEmail').value,
+        password: document.getElementById('setAdminPass').value,
+        role: document.getElementById('setAdminRole').value
+      });
+      if (!res.ok) { alert(res.error); return; }
+      e.target.reset();
+      syncAdminTables();
+    }
+
+    function startGoogleAdminSignIn() {
+      LEO_GOOGLE_AUTH.open({
+        mode: 'admin',
+        prefillEmail: document.getElementById('adminEmailInput').value,
+        onVerified: ({ email, mobile }) => {
+          const role = document.getElementById('adminRoleSelect').value;
+          const res = LEO_STORE.loginAdminWithGoogle(email, mobile, role);
+          const errBox = document.getElementById('adminLoginError');
+          if (!res.ok) {
+            errBox.textContent = res.error;
+            errBox.style.display = 'block';
+            return;
+          }
+          errBox.style.display = 'none';
+          openAdminWorkspace(res.admin);
+        }
+      });
+    }
+
+    function openAdminWorkspace(admin) {
+      document.getElementById('adminLoginWrap').style.display = 'none';
+      document.getElementById('adminLayout').classList.add('active');
+      document.querySelector('.admin-sidebar-role').textContent = `${admin.activeRole || admin.role} (${admin.email})`;
+      document.querySelector('.admin-topbar-right strong').textContent = admin.name;
+      const topbarAvatar = document.querySelector('.topbar-avatar');
+      if (topbarAvatar) {
+        const em = (admin.email || '').toLowerCase();
+        if (em === 'kayumvexa@gmail.com') {
+          topbarAvatar.innerHTML = '<img src="assets/images/analyst-abdul-kayum.jpg" alt="Abdul Kayum Sarker" style="width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:50%;display:block;" />';
+        } else if (em === 'sbksiam72@gmail.com') {
+          topbarAvatar.innerHTML = '<img src="assets/images/dev-talha-sheyam.jpg" alt="Leo Md. Abu Talha Sheyam" style="width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:50%;display:block;" />';
+        } else {
+          topbarAvatar.textContent = (admin.name || 'A').charAt(0).toUpperCase();
+        }
+      }
+      syncAdminTables();
+    }
+
+    function adminLogout() {
+      LEO_STORE.logoutAdmin();
+      document.getElementById('adminLayout').classList.remove('active');
+      document.getElementById('adminLoginWrap').style.display = 'flex';
+      document.getElementById('adminPasswordInput').value = '';
+    }
+
+    function showPage(pageId, navItem) {
+      document.querySelectorAll('.admin-page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + pageId).classList.add('active');
+      document.querySelectorAll('.admin-nav-item').forEach(n => n.classList.remove('active'));
+      if (navItem) navItem.classList.add('active');
+      const titles = { dashboard:'📊 Dashboard Overview', members:'👥 Member Management', events:'📅 Recent Activities & Events', volunteers:'🤝 Volunteer Management', announcements:'📢 Announcements & Notices', attendance:'✅ Attendance Tracking', reports:'📈 Reports & Analytics', settings:'⚙️ Gmail Admins & Moderators' };
+      document.getElementById('pageTitle').textContent = titles[pageId] || '';
+      syncAdminTables();
+    }
+
+    function setMemberStatus(memberId, status) {
+      LEO_STORE.updateMember(memberId, { status });
+      syncAdminTables();
+    }
+
+    function handleAdminAddMember(e) {
+      e.preventDefault();
+      const members = LEO_STORE.getMembers();
+      const seq = String(members.length + 1).padStart(3, '0');
+      members.push({
+        memberId: `LEO-CV-2026-${seq}`,
+        firstName: document.getElementById('admFirstName').value.trim(),
+        lastName: document.getElementById('admLastName').value.trim(),
+        email: document.getElementById('admEmail').value.trim().toLowerCase(),
+        mobile: document.getElementById('admMobile').value.trim() || '—',
+        institution: document.getElementById('admInst').value.trim(),
+        area: 'Cumilla',
+        role: document.getElementById('admRole').value.trim() || 'Leo Member',
+        status: 'Active',
+        joinedDate: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+        password: 'LeoMember@2026',
+        registeredEvents: []
+      });
+      LEO_STORE.saveMembers(members);
+      e.target.reset();
+      document.getElementById('addMemberBox').classList.add('hidden');
+      syncAdminTables();
+    }
+
+    function exportMembersCsv() {
+      const members = LEO_STORE.getMembers();
+      const rows = [['Member ID', 'Name', 'Email', 'Role', 'Institution', 'Area', 'Status', 'Joined']];
+      members.forEach(m => rows.push([m.memberId, `${m.firstName} ${m.lastName}`, m.email, m.role || 'Leo Member', m.institution, m.area, m.status, m.joinedDate]));
+      const csv = rows.map(r => r.map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = 'leo-cumilla-victorians-members.csv';
+      a.click();
+    }
+
+    function resetActivityForm() {
+      document.getElementById('adminActivityForm').reset();
+      document.getElementById('actEditId').value = '';
+      document.getElementById('actFormHeading').textContent = '📝 Post New Recent Activity';
+      document.getElementById('actSubmitBtn').textContent = '🚀 Post Recent Activity';
+    }
+
+    function editActivity(id) {
+      const merged = { ...LEO_ACTIVITIES, ...LEO_STORE.getCustomActivities() };
+      const act = merged[id];
+      if (!act) return;
+      document.getElementById('actEditId').value = id;
+      document.getElementById('actTitle').value = act.title;
+      document.getElementById('actDate').value = act.date;
+      document.getElementById('actVenue').value = act.venue;
+      document.getElementById('actTagline').value = act.tagline || '';
+      document.getElementById('actDescription').value = (act.paragraphs || []).join('\n\n');
+      document.getElementById('actFormHeading').textContent = `✏️ Update Activity: ${act.title}`;
+      document.getElementById('actSubmitBtn').textContent = '💾 Update Activity';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleSaveActivity(e) {
+      e.preventDefault();
+      const editId = document.getElementById('actEditId').value;
+      const [filterKey, catLabel] = document.getElementById('actCategory').value.split('|');
+      const title = document.getElementById('actTitle').value.trim();
+      const date = document.getElementById('actDate').value.trim();
+      const venue = document.getElementById('actVenue').value.trim();
+      const tagline = document.getElementById('actTagline').value.trim() || 'Giving Back · Moving Forward.';
+      const paragraphs = document.getElementById('actDescription').value.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+      const fileInput = document.getElementById('actImageFile');
+
+      const existing = editId ? ({ ...LEO_ACTIVITIES, ...LEO_STORE.getCustomActivities() }[editId]) : null;
+
+      const finalize = (imgDataUrl) => {
+        const images = imgDataUrl
+          ? [{ src: imgDataUrl, caption: `${title} — ${venue}` }]
+          : (existing?.images || [{ src: 'assets/images/leo-logo.jpg', caption: title }]);
+        LEO_STORE.saveCustomActivity(editId || null, {
+          title, category: catLabel, filterKey, date, venue, tagline,
+          highlights: existing?.highlights || [`📅 ${date}`, `📍 ${venue}`, catLabel],
+          paragraphs, images
+        });
+        resetActivityForm();
+        syncAdminTables();
+      };
+
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = () => finalize(reader.result);
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        finalize(null);
+      }
+    }
+
+    function handleAddVolunteer(e) {
+      e.preventDefault();
+      LEO_STORE.addVolunteer({
+        memberName: document.getElementById('volMemberSelect').value,
+        activity: document.getElementById('volActivitySelect').value,
+        task: document.getElementById('volTask').value.trim(),
+        hours: parseInt(document.getElementById('volHours').value, 10) || 2
+      });
+      document.getElementById('volTask').value = '';
+      syncAdminTables();
+    }
+
+    const attPresentSet = new Set();
+    function toggleAttMember(memberId, btn) {
+      if (attPresentSet.has(memberId)) {
+        attPresentSet.delete(memberId);
+        btn.textContent = 'Absent';
+        btn.className = 'action-btn action-reject';
+      } else {
+        attPresentSet.add(memberId);
+        btn.textContent = '✓ Present';
+        btn.className = 'action-btn action-approve';
+      }
+      const activeTotal = LEO_STORE.getMembers().filter(m => m.status === 'Active').length;
+      document.getElementById('attCountSummary').textContent = `${attPresentSet.size} / ${activeTotal} Present`;
+    }
+
+    function handleSaveAttendance() {
+      const session = document.getElementById('attSessionName').value.trim();
+      const date = document.getElementById('attSessionDate').value || new Date().toISOString().slice(0, 10);
+      if (!session) return;
+      const active = LEO_STORE.getMembers().filter(m => m.status === 'Active');
+      const admin = LEO_STORE.getCurrentAdmin();
+      LEO_STORE.saveAttendanceSession({
+        session,
+        date,
+        presentCount: attPresentSet.size,
+        totalActive: active.length,
+        recordedBy: admin?.name || 'Administrator'
+      });
+      syncAdminTables();
+      alert(`✅ Attendance saved: ${attPresentSet.size} / ${active.length} present for "${session}".`);
+    }
+
+    function exportActivitiesCsv() {
+      const merged = { ...LEO_ACTIVITIES, ...LEO_STORE.getCustomActivities() };
+      const rows = [['Activity ID', 'Title', 'Category', 'Date', 'Venue', 'Tagline']];
+      Object.keys(merged).forEach(id => {
+        const a = merged[id];
+        rows.push([id, a.title, a.category, a.date, a.venue, a.tagline || '']);
+      });
+      const csv = rows.map(r => r.map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = 'leo-cumilla-victorians-activities.csv';
+      a.click();
+    }
+
+    function exportAttendanceCsv() {
+      const list = LEO_STORE.getAttendance();
+      const rows = [['Session', 'Date', 'Present', 'Total Active', 'Recorded By']];
+      list.forEach(s => rows.push([s.session, s.date, s.presentCount, s.totalActive, s.recordedBy]));
+      const csv = rows.map(r => r.map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = 'leo-cumilla-victorians-attendance.csv';
+      a.click();
+    }
+
+    function syncAdminTables() {
+      const members = LEO_STORE.getMembers();
+      const pending = members.filter(m => m.status === 'Pending Approval');
+      const activeCount = members.filter(m => m.status === 'Active').length;
+      document.querySelectorAll('.admin-nav-badge').forEach(b => b.textContent = pending.length);
+
+      const ovActive = document.getElementById('overviewActiveCount');
+      const ovPending = document.getElementById('overviewPendingCount');
+      if (ovActive) ovActive.textContent = activeCount;
+      if (ovPending) ovPending.textContent = pending.length;
+
+      // Render dedicated Pending Approvals section in #page-members
+      const pendingListEl = document.getElementById('pendingApprovalsList');
+      if (pendingListEl) {
+        if (!pending.length) {
+          pendingListEl.innerHTML = '<p style="font-size:0.88rem;color:var(--mid-gray);margin:0;">✓ No pending member applications right now. New sign-ups from the Member Portal will appear here.</p>';
+        } else {
+          pendingListEl.innerHTML = pending.map(m => {
+            const initials = ((m.firstName[0] || '') + (m.lastName[0] || '')).toUpperCase();
+            return `<div class="activity-item" style="justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:10px;">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div class="member-mini-avatar" style="width:40px;height:40px;">${initials}</div>
+                <div>
+                  <div style="font-size:0.92rem;font-weight:700;color:var(--leo-navy);">${m.firstName} ${m.lastName} <span style="font-weight:500;color:var(--mid-gray);font-size:0.8rem;">(${m.memberId})</span></div>
+                  <div style="font-size:0.8rem;color:var(--mid-gray);">📧 ${m.email} · 📱 ${m.mobile || '—'} · 🏫 ${m.institution} · 📍 ${m.area}</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <button class="action-btn action-approve" onclick="setMemberStatus('${m.memberId}','Active')">✓ Approve</button>
+                <button class="action-btn action-reject" onclick="setMemberStatus('${m.memberId}','Declined')">✗ Decline</button>
+              </div>
+            </div>`;
+          }).join('');
+        }
+      }
+
+      // Filter & Update Members Table with all existing + registered members
+      const q = (document.getElementById('memberSearchInput')?.value || '').trim().toLowerCase();
+      const statusFilter = document.getElementById('memberStatusFilter')?.value || 'all';
+      const filtered = members.filter(m => {
+        const matchStatus = statusFilter === 'all' || m.status === statusFilter;
+        const hay = `${m.firstName} ${m.lastName} ${m.email} ${m.memberId} ${m.role} ${m.institution} ${m.area}`.toLowerCase();
+        return matchStatus && (!q || hay.includes(q));
+      });
+
+      const titleEl = document.getElementById('allMembersTitle');
+      if (titleEl) titleEl.textContent = `All Members (${filtered.length})`;
+
+      const tbody = document.querySelector('#page-members tbody');
+      if (tbody) {
+        if (!filtered.length) {
+          tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--mid-gray);padding:24px;">No matching members found.</td></tr>';
+        } else {
+          tbody.innerHTML = filtered.map(m => {
+            const initials = ((m.firstName[0] || '') + (m.lastName[0] || '')).toUpperCase();
+            const badgeClass = m.status === 'Active' ? 'badge-green' : (m.status === 'Declined' || m.status === 'Rejected' ? 'badge-red' : 'badge-gold');
+            return `<tr>
+              <td><div class="member-name-cell"><div class="member-mini-avatar">${initials}</div><div><div class="table-name">${m.firstName} ${m.lastName}</div><div class="table-sub">${m.email}</div></div></div></td>
+              <td>${m.memberId}</td>
+              <td><strong>${m.role || 'Leo Member'}</strong><div class="table-sub">${m.institution} · ${m.area}</div></td>
+              <td>${m.joinedDate}</td>
+              <td>${(m.registeredEvents || []).length}</td>
+              <td><span class="badge ${badgeClass}">${m.status}</span></td>
+              <td><div class="table-actions">
+                ${m.status !== 'Active' ? `<button class="action-btn action-approve" onclick="setMemberStatus('${m.memberId}','Active')">✓ Approve</button>` : ''}
+                ${m.status !== 'Declined' && m.status !== 'Rejected' ? `<button class="action-btn action-reject" onclick="setMemberStatus('${m.memberId}','Declined')">✗ Decline</button>` : ''}
+              </div></td>
+            </tr>`;
+          }).join('');
+        }
+      }
+
+      // Update Pending list on overview
+      const pendingContainer = document.querySelector('#page-dashboard > div:last-child .chart-card:last-child .recent-activity');
+      if (pendingContainer) {
+        if (!pending.length) {
+          pendingContainer.innerHTML = '<p style="font-size:0.85rem;color:var(--mid-gray);">All member applications have been reviewed.</p>';
+        } else {
+          pendingContainer.innerHTML = pending.slice(0, 4).map(m => {
+            const initials = ((m.firstName[0] || '') + (m.lastName[0] || '')).toUpperCase();
+            return `<div class="activity-item" style="justify-content:space-between;flex-wrap:wrap;gap:8px;">
+              <div style="display:flex;align-items:center;gap:10px;"><div class="member-mini-avatar" style="width:36px;height:36px;">${initials}</div><div><div style="font-size:0.85rem;font-weight:600;">${m.firstName} ${m.lastName}</div><div style="font-size:0.75rem;color:var(--mid-gray);">${m.memberId} · ${m.area}</div></div></div>
+              <div style="display:flex;gap:6px;"><button class="action-btn action-approve" onclick="setMemberStatus('${m.memberId}','Active')">✓ Approve</button><button class="action-btn action-reject" onclick="setMemberStatus('${m.memberId}','Declined')">✗ Decline</button></div>
+            </div>`;
+          }).join('') + `<a class="btn btn-outline-navy btn-sm" onclick="showPage('members',null)" style="margin-top:12px;display:inline-flex;">View All Pending →</a>`;
+        }
+      }
+
+      // Sync Activities table
+      const actTbody = document.getElementById('adminActivitiesTbody');
+      if (actTbody) {
+        const custom = LEO_STORE.getCustomActivities();
+        const merged = { ...LEO_ACTIVITIES, ...custom };
+        actTbody.innerHTML = Object.keys(merged).map(id => {
+          const a = merged[id];
+          const isCust = Boolean(custom[id]);
+          return `<tr>
+            <td><strong>${a.title}</strong></td>
+            <td><span class="badge badge-navy">${a.category}</span></td>
+            <td>${a.date}</td>
+            <td>${a.venue}</td>
+            <td><span class="badge badge-green">${isCust ? 'Updated / Posted' : 'Published'}</span></td>
+            <td><div class="table-actions">
+              <button class="action-btn action-edit" onclick="editActivity('${id}')">✏️ Edit</button>
+              ${isCust ? `<button class="action-btn action-reject" onclick="LEO_STORE.deleteCustomActivity('${id}');syncAdminTables();">Delete</button>` : ''}
+            </div></td>
+          </tr>`;
+        }).join('');
+      }
+
+      // Sync Gmail Admins & Moderators table (only Administrators can assign/remove)
+      const currentAdm = LEO_STORE.getCurrentAdmin();
+      const isAdmin = currentAdm && currentAdm.role === 'Administrator';
+      document.getElementById('assignAdminCard')?.classList.toggle('hidden', !isAdmin);
+      document.getElementById('moderatorOnlyNotice')?.classList.toggle('hidden', isAdmin);
+
+      const admTbody = document.getElementById('adminAccountsTbody');
+      if (admTbody) {
+        const admins = LEO_STORE.getAdmins();
+        admTbody.innerHTML = admins.map(a => `
+          <tr>
+            <td><strong>${a.name}</strong></td>
+            <td>${a.email}</td>
+            <td><span class="badge ${a.role === 'Administrator' ? 'badge-navy' : 'badge-gold'}">${a.role}</span></td>
+            <td>${(isAdmin && admins.length > 1) ? `<button class="action-btn action-reject" onclick="LEO_STORE.removeAdmin('${a.email}');syncAdminTables();">Remove</button>` : '<span style="font-size:0.78rem;color:var(--mid-gray);">Protected</span>'}</td>
+          </tr>`).join('');
+      }
+
+      // Sync Announcements table
+      const annTbody = document.querySelector('#page-announcements tbody');
+      if (annTbody) {
+        const anns = LEO_STORE.getAnnouncements();
+        annTbody.innerHTML = anns.map(a => `
+          <tr>
+            <td><strong>${a.title}</strong></td>
+            <td><span class="badge badge-navy">${a.category}</span></td>
+            <td>${a.postedBy}</td>
+            <td>${a.date}</td>
+            <td><span class="badge ${a.priority === 'Urgent' ? 'badge-red' : 'badge-gold'}">${a.priority}</span></td>
+            <td><div class="table-actions"><button class="action-btn action-reject" onclick="LEO_STORE.deleteAnnouncement('${a.id}');syncAdminTables();">Delete</button></div></td>
+          </tr>`).join('');
+      }
+
+      // Sync Volunteers page
+      const volMemSel = document.getElementById('volMemberSelect');
+      const volActSel = document.getElementById('volActivitySelect');
+      const activeMembers = members.filter(m => m.status === 'Active');
+      if (volMemSel) {
+        volMemSel.innerHTML = activeMembers.map(m => `<option value="${m.firstName} ${m.lastName}">${m.firstName} ${m.lastName} (${m.role || 'Member'})</option>`).join('');
+      }
+      if (volActSel) {
+        const mergedActs = { ...LEO_ACTIVITIES, ...LEO_STORE.getCustomActivities() };
+        volActSel.innerHTML = Object.values(mergedActs).map(a => `<option value="${a.title}">${a.title}</option>`).join('');
+      }
+      const vols = LEO_STORE.getVolunteers();
+      const totalVolHours = vols.reduce((s, v) => s + (Number(v.hours) || 0), 0);
+      const volBadge = document.getElementById('volTotalHoursBadge');
+      if (volBadge) volBadge.textContent = `Total Hours: ${totalVolHours}`;
+      const volTbody = document.getElementById('volunteersTbody');
+      if (volTbody) {
+        volTbody.innerHTML = vols.length ? vols.map(v => `
+          <tr>
+            <td><strong>${v.memberName}</strong></td>
+            <td>${v.activity}</td>
+            <td>${v.task}</td>
+            <td>${v.hours} hrs</td>
+            <td><span class="badge ${v.status === 'Completed' ? 'badge-green' : 'badge-gold'}">${v.status}</span></td>
+            <td><div class="table-actions">
+              <button class="action-btn action-approve" onclick="LEO_STORE.toggleVolunteerStatus('${v.id}');syncAdminTables();">${v.status === 'Completed' ? 'Undo' : '✓ Complete'}</button>
+              <button class="action-btn action-reject" onclick="LEO_STORE.deleteVolunteer('${v.id}');syncAdminTables();">Remove</button>
+            </div></td>
+          </tr>`).join('') : '<tr><td colspan="6" style="text-align:center;color:var(--mid-gray);padding:20px;">No volunteer assignments yet. Use the form above to assign members.</td></tr>';
+      }
+
+      // Sync Attendance checklist & history
+      const attDateEl = document.getElementById('attSessionDate');
+      if (attDateEl && !attDateEl.value) attDateEl.value = new Date().toISOString().slice(0, 10);
+      const attGrid = document.getElementById('attChecklistGrid');
+      if (attGrid) {
+        attGrid.innerHTML = activeMembers.map(m => {
+          const isPres = attPresentSet.has(m.memberId);
+          return `<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--off-white);border:1px solid var(--light-gray);border-radius:var(--radius-sm);gap:8px;">
+            <span style="font-size:0.84rem;font-weight:600;color:var(--leo-navy);">${m.firstName} ${m.lastName}</span>
+            <button type="button" class="action-btn ${isPres ? 'action-approve' : 'action-reject'}" onclick="toggleAttMember('${m.memberId}', this)">${isPres ? '✓ Present' : 'Absent'}</button>
+          </div>`;
+        }).join('');
+        const attSum = document.getElementById('attCountSummary');
+        if (attSum) attSum.textContent = `${attPresentSet.size} / ${activeMembers.length} Present`;
+      }
+      const attHist = document.getElementById('attendanceHistoryTbody');
+      if (attHist) {
+        const sessions = LEO_STORE.getAttendance();
+        attHist.innerHTML = sessions.length ? sessions.map(s => `
+          <tr>
+            <td><strong>${s.session}</strong></td>
+            <td>${s.date}</td>
+            <td><span class="badge badge-green">${s.presentCount}</span></td>
+            <td>${s.totalActive}</td>
+            <td>${s.recordedBy}</td>
+          </tr>`).join('') : '<tr><td colspan="5" style="text-align:center;color:var(--mid-gray);padding:20px;">No attendance sessions saved yet.</td></tr>';
+      }
+
+      // Sync Reports summary grid
+      const repGrid = document.getElementById('reportsSummaryGrid');
+      if (repGrid) {
+        const actCount = Object.keys({ ...LEO_ACTIVITIES, ...LEO_STORE.getCustomActivities() }).length;
+        const attSessions = LEO_STORE.getAttendance().length;
+        repGrid.innerHTML = `
+          <div class="admin-stat-card"><div class="admin-stat-icon-box" style="background:rgba(14,77,93,0.1);">👥</div><div class="admin-stat-info"><span class="admin-stat-value">${activeCount}</span><span class="admin-stat-label">Active Members</span></div></div>
+          <div class="admin-stat-card"><div class="admin-stat-icon-box" style="background:rgba(75,30,25,0.1);">📋</div><div class="admin-stat-info"><span class="admin-stat-value">${actCount}</span><span class="admin-stat-label">Published Activities</span></div></div>
+          <div class="admin-stat-card"><div class="admin-stat-icon-box" style="background:rgba(21,128,61,0.1);">🤝</div><div class="admin-stat-info"><span class="admin-stat-value">${totalVolHours}</span><span class="admin-stat-label">Volunteer Hours Logged</span></div></div>
+          <div class="admin-stat-card"><div class="admin-stat-icon-box" style="background:rgba(242,229,198,0.6);">✅</div><div class="admin-stat-info"><span class="admin-stat-value">${attSessions}</span><span class="admin-stat-label">Attendance Sessions</span></div></div>`;
+      }
+    }
+
+    // Wire Publish Announcement button
+    document.querySelector('#page-announcements button.btn-primary[style*="align-self:flex-end"]')?.addEventListener('click', () => {
+      const wrap = document.querySelector('#page-announcements');
+      const title = wrap.querySelector('input[type="text"]').value.trim();
+      const selects = wrap.querySelectorAll('select');
+      const category = selects[0]?.value || 'General Notice';
+      const priority = selects[1]?.value || 'Normal';
+      const message = wrap.querySelector('textarea').value.trim();
+      if (!title) return;
+      const admin = LEO_STORE.getCurrentAdmin();
+      LEO_STORE.addAnnouncement({ title, category, priority, message, postedBy: admin?.name || 'Administrator' });
+      wrap.querySelector('input[type="text"]').value = '';
+      wrap.querySelector('textarea').value = '';
+      syncAdminTables();
+    });
+
+    (function initAdmin() {
+      const admin = LEO_STORE.getCurrentAdmin();
+      if (admin) openAdminWorkspace(admin);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Member Portal | Leo Club of Cumilla Victorians</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    .portal-wrapper {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--leo-navy-dark) 0%, var(--leo-navy) 55%, #0E4D5D 100%);
+      display: flex; align-items: flex-start; justify-content: center;
+      padding: 108px 20px 60px;
+    }
+    .portal-container { width: 100%; max-width: 1040px; }
+    .portal-header { text-align: center; margin-bottom: 32px; }
+    .portal-logo { font-size: 3rem; margin-bottom: 8px; }
+    .portal-title { color: var(--white); font-size: 1.85rem; margin-bottom: 6px; }
+    .portal-subtitle { color: rgba(255,255,255,0.7); font-size: 0.95rem; }
+    .tab-switcher {
+      display: flex; background: rgba(255,255,255,0.08);
+      border-radius: var(--radius-md); padding: 6px; margin-bottom: 28px;
+      border: 1px solid rgba(255,255,255,0.12); max-width: 440px; margin-left: auto; margin-right: auto;
+    }
+    .tab-btn {
+      flex: 1; padding: 11px 18px; border-radius: var(--radius-sm);
+      color: rgba(255,255,255,0.7); font-weight: 600; font-size: 0.9rem;
+      transition: var(--transition); text-align: center; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--white); color: var(--leo-navy); }
+    .auth-panel {
+      background: var(--white); border-radius: var(--radius-xl);
+      padding: 44px; box-shadow: var(--shadow-lg); max-width: 680px; margin: 0 auto;
+    }
+    .auth-panel.hidden { display: none; }
+    .auth-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .alert-box {
+      padding: 14px 16px; border-radius: var(--radius-sm); font-size: 0.88rem;
+      font-weight: 600; margin-bottom: 18px; display: none;
+    }
+    .alert-box.show { display: block; }
+    .alert-error { background: rgba(220,53,69,0.1); color: var(--danger); border: 1px solid rgba(220,53,69,0.3); }
+    .alert-success { background: rgba(40,167,69,0.1); color: var(--success); border: 1px solid rgba(40,167,69,0.3); }
+    .elder-admin-banner {
+      margin-top: 24px; padding: 16px 20px; border-radius: var(--radius-md);
+      background: rgba(255,200,46,0.12); border: 1px solid rgba(255,200,46,0.35);
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      max-width: 680px; margin-left: auto; margin-right: auto;
+    }
+    .member-dashboard { display: none; }
+    .member-dashboard.active { display: block; }
+    .dash-header {
+      background: var(--white); border-radius: var(--radius-xl);
+      padding: 28px 32px; margin-bottom: 20px;
+      display: flex; align-items: center; gap: 20px; box-shadow: var(--shadow-md);
+      border-top: 4px solid var(--leo-gold);
+    }
+    .dash-avatar {
+      width: 74px; height: 74px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--leo-navy), #1a4a8a);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.65rem; font-weight: 800; color: var(--leo-gold);
+      border: 3px solid var(--leo-gold); flex-shrink: 0; letter-spacing: 1px;
+    }
+    .dash-info { flex: 1; }
+    .dash-name { font-size: 1.35rem; font-weight: 800; color: var(--leo-navy); margin-bottom: 4px; }
+    .dash-role { color: var(--leo-gold-dark); font-size: 0.88rem; font-weight: 700; margin-bottom: 2px; }
+    .dash-id { color: var(--mid-gray); font-size: 0.82rem; }
+    .dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin-bottom: 22px; }
+    .dash-stat-card {
+      background: var(--white); border-radius: var(--radius-md);
+      padding: 22px; border: 1px solid var(--light-gray); text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .dash-stat-icon { font-size: 1.8rem; margin-bottom: 8px; }
+    .dash-stat-value { font-size: 1.8rem; font-weight: 900; color: var(--leo-navy); display: block; }
+    .dash-stat-label { color: var(--mid-gray); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.5px; }
+    .dash-nav-tabs {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px;
+      background: rgba(255,255,255,0.1); padding: 8px; border-radius: var(--radius-md);
+    }
+    .dash-nav-tab {
+      padding: 10px 18px; border-radius: var(--radius-sm);
+      color: rgba(255,255,255,0.82); font-weight: 600; font-size: 0.88rem;
+      background: transparent; transition: var(--transition);
+    }
+    .dash-nav-tab:hover { background: rgba(255,255,255,0.12); color: var(--white); }
+    .dash-nav-tab.active { background: var(--leo-gold); color: var(--leo-navy-dark); }
+    .dash-tab-panel { display: none; }
+    .dash-tab-panel.active { display: block; }
+    .dash-section { background: var(--white); border-radius: var(--radius-md); padding: 26px; margin-bottom: 20px; box-shadow: var(--shadow-sm); }
+    .dash-section-title { font-size: 1.02rem; font-weight: 700; color: var(--leo-navy); margin-bottom: 18px; padding-bottom: 10px; border-bottom: 1px solid var(--light-gray); display: flex; align-items: center; justify-content: space-between; }
+    .profile-kv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .profile-kv { background: var(--off-white); padding: 14px 16px; border-radius: var(--radius-sm); border: 1px solid var(--light-gray); }
+    .profile-k { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--mid-gray); font-weight: 700; margin-bottom: 4px; }
+    .profile-v { font-size: 0.94rem; font-weight: 600; color: var(--text-dark); word-break: break-word; }
+    .event-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--light-gray); flex-wrap: wrap; }
+    .event-row:last-child { border-bottom: none; }
+    .event-row-title { font-size: 0.94rem; font-weight: 700; color: var(--leo-navy); }
+    .event-row-date { font-size: 0.82rem; color: var(--mid-gray); margin-top: 2px; }
+    @media(max-width:768px) { .auth-form-grid{grid-template-columns:1fr;} .auth-panel{padding:26px;} .dash-header{flex-wrap:wrap;} }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-brand">
+          <div class="nav-logo"><img src="assets/images/leo-logo.jpg" alt="Leo Club of Cumilla Victorians Logo" /></div>
+          <div class="nav-brand-text">
+            <span class="nav-brand-title">Leo Club of Cumilla Victorians</span>
+            <span class="nav-brand-sub">District 315-B3 · Bangladesh</span>
+          </div>
+        </a>
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="activities.html" class="nav-link">Activities</a></li>
+          <li><a href="member-portal.html" class="nav-link active">Members</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="hamburger" aria-label="Toggle Menu"><span></span><span></span><span></span></button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="portal-wrapper">
+    <div class="portal-container">
+      <div class="portal-header">
+        <div class="portal-logo"><img src="assets/images/leo-logo.jpg" alt="Leo Club of Cumilla Victorians Logo" style="width:84px;height:84px;border-radius:50%;object-fit:cover;margin:0 auto;border:3px solid var(--leo-gold);background:var(--white);" /></div>
+        <h2 class="portal-title">Leo Member Portal</h2>
+        <p class="portal-subtitle">Leo Club of Cumilla Victorians · District 315-B3 Bangladesh</p>
+      </div>
+
+      <!-- AUTH SECTION -->
+      <div id="authSection">
+        <div class="tab-switcher">
+          <div class="tab-btn active" id="loginTab" onclick="switchTab('login')">🔑 Log In</div>
+          <div class="tab-btn" id="registerTab" onclick="switchTab('register')">🦁 Join Leo</div>
+        </div>
+
+        <!-- LOGIN PANEL -->
+        <div class="auth-panel" id="loginPanel">
+          <div style="text-align:center;margin-bottom:24px;">
+            <h3 style="margin-bottom:6px;">Sign In to Your Account</h3>
+            <p style="font-size:0.9rem;">Use the exact email (or Member ID) and password you registered with.</p>
+          </div>
+          <div id="loginAlert" class="alert-box"></div>
+          <form id="loginForm" style="display:flex;flex-direction:column;gap:16px;" onsubmit="handleLogin(event)">
+            <div class="form-group">
+              <label class="form-label-light">Email Address or Leo Member ID *</label>
+              <input type="text" id="loginIdentifier" class="form-control-light" placeholder="your@email.com or LEO-CV-2026-001" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label-light">Password *</label>
+              <input type="password" id="loginPassword" class="form-control-light" placeholder="Enter your registered password" required />
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg" style="justify-content:center;margin-top:4px;">🔑 Sign In to Member Portal</button>
+          </form>
+          <div style="display:flex;align-items:center;gap:12px;margin:18px 0;color:var(--mid-gray);font-size:0.8rem;">
+            <span style="flex:1;height:1px;background:var(--light-gray);"></span>
+            <span>OR VERIFY WITH GOOGLE &amp; OTP</span>
+            <span style="flex:1;height:1px;background:var(--light-gray);"></span>
+          </div>
+          <button type="button" onclick="startGoogleMemberSignIn()" class="btn btn-lg" style="width:100%;justify-content:center;gap:10px;background:#fff;color:#1e293b;border:1.5px solid #cbd5e1;font-weight:700;">
+            <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/></svg>
+            Continue with Google (Gmail + Phone OTP)
+          </button>
+          <p style="text-align:center;margin-top:20px;font-size:0.88rem;color:var(--mid-gray);">Not registered yet? <a href="#register" onclick="switchTab('register');return false;" style="color:var(--leo-navy);font-weight:700;">Join Leo Club →</a></p>
+        </div>
+
+        <!-- REGISTER PANEL -->
+        <div class="auth-panel hidden" id="registerPanel">
+          <div style="text-align:center;margin-bottom:20px;">
+            <h3 style="margin-bottom:6px;">🦁 Be a Leo – Be Victorians!</h3>
+            <p style="font-size:0.9rem;">Membership Drive Now Open · Giving Back, Moving Forward.</p>
+          </div>
+          <div style="background:var(--off-white);border:1px solid var(--light-gray);border-left:4px solid var(--leo-gold);border-radius:var(--radius-sm);padding:14px 16px;margin-bottom:20px;font-size:0.84rem;color:var(--text-dark);">
+            <strong style="color:var(--leo-navy);display:block;margin-bottom:6px;">Membership Eligibility:</strong>
+            1. Age Limit: <strong>18 to 28 years</strong> &nbsp;|&nbsp; 2. Cooperative team player<br>
+            3. Respect, honor, kindness, discipline &amp; punctuality &nbsp;|&nbsp; 4. Resident of <strong>Cumilla / Dhaka, Bangladesh</strong>
+          </div>
+          <div id="registerAlert" class="alert-box"></div>
+          <form id="registerForm" style="display:flex;flex-direction:column;gap:16px;" onsubmit="handleRegister(event)">
+            <div class="auth-form-grid">
+              <div class="form-group"><label class="form-label-light">First Name *</label><input type="text" id="regFirstName" class="form-control-light" placeholder="First name" required /></div>
+              <div class="form-group"><label class="form-label-light">Last Name *</label><input type="text" id="regLastName" class="form-control-light" placeholder="Last name" required /></div>
+            </div>
+            <div class="auth-form-grid">
+              <div class="form-group"><label class="form-label-light">Email Address *</label><input type="email" id="regEmail" class="form-control-light" placeholder="your@email.com" required /></div>
+              <div class="form-group"><label class="form-label-light">Mobile Number *</label><input type="tel" id="regMobile" class="form-control-light" placeholder="+880 1XXX-XXXXXX" required /></div>
+            </div>
+            <div class="auth-form-grid">
+              <div class="form-group"><label class="form-label-light">Date of Birth *</label><input type="date" id="regDob" class="form-control-light" required /></div>
+              <div class="form-group"><label class="form-label-light">Institution / Occupation *</label><input type="text" id="regInstitution" class="form-control-light" placeholder="e.g. CCNUST / Comilla University / CVC" required /></div>
+            </div>
+            <div class="form-group"><label class="form-label-light">Area / Thana *</label><select id="regArea" class="form-control-light" required><option value="">Select Area</option><option>Kotbari (CoU / CCNUST)</option><option>Kandirpar (Nazrul Avenue)</option><option>Kuchaitoli (CoMCH)</option><option>Badurtala</option><option>Laksham Road</option><option>Shashongachha</option><option>Cumilla Adarsha Sadar</option><option>Burichang</option><option>Muradnagar</option><option>Chauddagram</option><option>Debidwar</option><option>Laksam</option><option>Dhaka, Bangladesh</option></select></div>
+            <div class="auth-form-grid">
+              <div class="form-group"><label class="form-label-light">Password * (min 6 chars)</label><input type="password" id="regPassword" class="form-control-light" placeholder="Create password" minlength="6" required /></div>
+              <div class="form-group"><label class="form-label-light">Confirm Password *</label><input type="password" id="regConfirmPassword" class="form-control-light" placeholder="Repeat password" minlength="6" required /></div>
+            </div>
+            <div class="form-group"><label class="form-label-light">Why do you want to join Leo? (optional)</label><textarea id="regReason" class="form-control-light" rows="3" placeholder="Tell us briefly about your interest in community service..."></textarea></div>
+            <label style="display:flex;align-items:flex-start;gap:10px;font-size:0.85rem;color:var(--text-muted);cursor:pointer;"><input type="checkbox" required style="margin-top:3px;" /> I agree to the Leo Club Code of Conduct and confirm all information is accurate.</label>
+            <button type="submit" class="btn btn-primary btn-lg" style="justify-content:center;margin-top:4px;">🦁 Submit Membership Registration</button>
+          </form>
+          <p style="text-align:center;margin-top:20px;font-size:0.88rem;color:var(--mid-gray);">Already registered? <a href="#" onclick="switchTab('login');return false;" style="color:var(--leo-navy);font-weight:700;">Log In →</a></p>
+        </div>
+
+        <!-- ADMIN PORTAL LINK -->
+        <div class="elder-admin-banner">
+          <div>
+            <div style="color:var(--leo-gold);font-weight:700;font-size:0.95rem;">🏛️ Website Administrator / Moderator Portal</div>
+            <div style="color:rgba(255,255,255,0.75);font-size:0.82rem;">Sign in with your assigned personal Gmail to approve new members and post or update recent activities.</div>
+          </div>
+          <a href="admin-dashboard.html" class="btn btn-primary btn-sm">Admin / Moderator Login →</a>
+        </div>
+      </div>
+
+      <!-- IMPROVED MEMBER DASHBOARD (populated strictly from logged-in user) -->
+      <div class="member-dashboard" id="memberDashboard">
+        <div class="dash-header">
+          <div class="dash-avatar" id="dashAvatar">--</div>
+          <div class="dash-info">
+            <div class="dash-name" id="dashName">Member Name</div>
+            <div class="dash-role" id="dashRole">🦁 Leo Member · Cumilla Victorians</div>
+            <div class="dash-id" id="dashMeta">Member ID: — · Joined: —</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <span class="badge" id="dashStatusBadge">Pending Approval</span>
+            <button onclick="handleLogout()" class="btn btn-sm" style="background:var(--light-gray);color:var(--text-dark);">Log Out</button>
+          </div>
+        </div>
+
+        <!-- STATS -->
+        <div class="dash-grid">
+          <div class="dash-stat-card"><div class="dash-stat-icon">📅</div><span class="dash-stat-value" id="statEvents">0</span><span class="dash-stat-label">Events Joined</span></div>
+          <div class="dash-stat-card"><div class="dash-stat-icon">⏱️</div><span class="dash-stat-value" id="statHours">0</span><span class="dash-stat-label">Volunteer Hours</span></div>
+          <div class="dash-stat-card"><div class="dash-stat-icon">📢</div><span class="dash-stat-value" id="statNotices">0</span><span class="dash-stat-label">Club Notices</span></div>
+        </div>
+
+        <!-- DASHBOARD TABS -->
+        <div class="dash-nav-tabs">
+          <button class="dash-nav-tab active" onclick="switchDashTab('profile', this)">👤 My Profile</button>
+          <button class="dash-nav-tab" onclick="switchDashTab('events', this)">📅 Events & Volunteering</button>
+          <button class="dash-nav-tab" onclick="switchDashTab('notices', this)">📢 Club Notices</button>
+        </div>
+
+        <!-- TAB 1: PROFILE & EDIT -->
+        <div class="dash-tab-panel active" id="dash-tab-profile">
+          <div class="dash-section">
+            <div class="dash-section-title">
+              <span>📋 Registered Member Details</span>
+              <button class="btn btn-outline-navy btn-sm" onclick="toggleEditProfile()">✏️ Edit Profile</button>
+            </div>
+            <div class="profile-kv-grid" id="profileDetailsGrid"></div>
+
+            <form id="editProfileForm" class="hidden" style="margin-top:24px;padding-top:20px;border-top:1px solid var(--light-gray);display:flex;flex-direction:column;gap:14px;" onsubmit="saveProfileEdits(event)">
+              <h4 style="color:var(--leo-navy);">Update Profile Information</h4>
+              <div class="auth-form-grid">
+                <div class="form-group"><label class="form-label-light">Mobile Number</label><input type="tel" id="editMobile" class="form-control-light" required /></div>
+                <div class="form-group"><label class="form-label-light">Institution / Occupation</label><input type="text" id="editInstitution" class="form-control-light" required /></div>
+              </div>
+              <div class="form-group"><label class="form-label-light">Area / Thana</label><select id="editArea" class="form-control-light" required><option>Kotbari (CoU / CCNUST)</option><option>Kandirpar (Nazrul Avenue)</option><option>Kuchaitoli (CoMCH)</option><option>Badurtala</option><option>Laksham Road</option><option>Shashongachha</option><option>Cumilla Adarsha Sadar</option><option>Burichang</option><option>Muradnagar</option><option>Chauddagram</option><option>Debidwar</option><option>Laksam</option><option>Dhaka, Bangladesh</option></select></div>
+              <div style="display:flex;gap:10px;justify-content:flex-end;">
+                <button type="button" class="btn btn-sm" style="background:var(--light-gray);" onclick="toggleEditProfile()">Cancel</button>
+                <button type="submit" class="btn btn-primary btn-sm">💾 Save Changes</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- TAB 2: EVENTS & VOLUNTEERING -->
+        <div class="dash-tab-panel" id="dash-tab-events">
+          <div class="dash-section">
+            <div class="dash-section-title"><span>📅 Upcoming Cumilla Leo Events & Volunteering</span></div>
+            <div id="memberEventsList"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: ANNOUNCEMENTS -->
+        <div class="dash-tab-panel" id="dash-tab-notices">
+          <div class="dash-section">
+            <div class="dash-section-title"><span>📢 Club Announcements & Circulars</span></div>
+            <div id="memberNoticesList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/portal-store.js"></script>
+  <script src="assets/js/google-otp-auth.js"></script>
+  <script>
+    function switchTab(tab) {
+      document.getElementById('loginAlert').className = 'alert-box';
+      document.getElementById('registerAlert').className = 'alert-box';
+      if (tab === 'login') {
+        document.getElementById('loginTab').classList.add('active');
+        document.getElementById('registerTab').classList.remove('active');
+        document.getElementById('loginPanel').classList.remove('hidden');
+        document.getElementById('registerPanel').classList.add('hidden');
+      } else {
+        document.getElementById('registerTab').classList.add('active');
+        document.getElementById('loginTab').classList.remove('active');
+        document.getElementById('registerPanel').classList.remove('hidden');
+        document.getElementById('loginPanel').classList.add('hidden');
+      }
+    }
+
+    function showAlert(id, type, msg) {
+      const el = document.getElementById(id);
+      el.className = `alert-box show alert-${type}`;
+      el.innerHTML = msg;
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const pw = document.getElementById('regPassword').value;
+      const cpw = document.getElementById('regConfirmPassword').value;
+      if (pw !== cpw) {
+        showAlert('registerAlert', 'error', 'Passwords do not match. Please re-enter.');
+        return;
+      }
+      const res = LEO_STORE.registerMember({
+        firstName: document.getElementById('regFirstName').value,
+        lastName: document.getElementById('regLastName').value,
+        email: document.getElementById('regEmail').value,
+        mobile: document.getElementById('regMobile').value,
+        dob: document.getElementById('regDob').value,
+        institution: document.getElementById('regInstitution').value,
+        area: document.getElementById('regArea').value,
+        password: pw,
+        reason: document.getElementById('regReason').value
+      });
+      if (!res.ok) {
+        showAlert('registerAlert', 'error', res.error);
+        return;
+      }
+      document.getElementById('registerForm').reset();
+      switchTab('login');
+      document.getElementById('loginIdentifier').value = res.member.email;
+      showAlert('loginAlert', 'success', `✅ Registration successful! Your Leo Member ID is <strong>${res.member.memberId}</strong>. Sign in below using your registered email/ID and password.`);
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const id = document.getElementById('loginIdentifier').value;
+      const pw = document.getElementById('loginPassword').value;
+      const res = LEO_STORE.loginMember(id, pw);
+      if (!res.ok) {
+        showAlert('loginAlert', 'error', res.error);
+        return;
+      }
+      renderDashboard(res.member);
+    }
+
+    function startGoogleMemberSignIn() {
+      LEO_GOOGLE_AUTH.open({
+        mode: 'member',
+        onVerified: ({ email, mobile, fullName }) => {
+          const res = LEO_STORE.loginWithGoogleVerified({ email, mobile, firstName: fullName });
+          if (res.ok) renderDashboard(res.member);
+        }
+      });
+    }
+
+    function handleLogout() {
+      LEO_STORE.logoutMember();
+      document.getElementById('memberDashboard').classList.remove('active');
+      document.getElementById('authSection').style.display = 'block';
+      document.getElementById('loginPassword').value = '';
+      document.getElementById('loginAlert').className = 'alert-box';
+    }
+
+    function switchDashTab(name, btn) {
+      document.querySelectorAll('.dash-nav-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.dash-tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('dash-tab-' + name).classList.add('active');
+    }
+
+    function toggleEditProfile() {
+      const form = document.getElementById('editProfileForm');
+      form.classList.toggle('hidden');
+    }
+
+    function saveProfileEdits(e) {
+      e.preventDefault();
+      const current = LEO_STORE.getCurrentMember();
+      if (!current) return;
+      const updated = LEO_STORE.updateMember(current.memberId, {
+        mobile: document.getElementById('editMobile').value.trim(),
+        institution: document.getElementById('editInstitution').value.trim(),
+        area: document.getElementById('editArea').value
+      });
+      document.getElementById('editProfileForm').classList.add('hidden');
+      renderDashboard(updated);
+    }
+
+    function toggleEventRsvp(eventId) {
+      const current = LEO_STORE.getCurrentMember();
+      if (!current) return;
+      const reg = new Set(current.registeredEvents || []);
+      if (reg.has(eventId)) reg.delete(eventId);
+      else reg.add(eventId);
+      const updated = LEO_STORE.updateMember(current.memberId, { registeredEvents: Array.from(reg) });
+      renderDashboard(updated);
+    }
+
+    function toggleDonorAvailability() {
+      const current = LEO_STORE.getCurrentMember();
+      if (!current) return;
+      const updated = LEO_STORE.updateMember(current.memberId, { donorAvailable: !current.donorAvailable });
+      renderDashboard(updated);
+    }
+
+    function logBloodDonation(e) {
+      e.preventDefault();
+      const current = LEO_STORE.getCurrentMember();
+      if (!current) return;
+      const donations = [...(current.donations || [])];
+      donations.unshift({
+        date: document.getElementById('donDate').value,
+        location: document.getElementById('donLocation').value.trim(),
+        bloodGroup: current.bloodGroup
+      });
+      const updated = LEO_STORE.updateMember(current.memberId, { donations });
+      e.target.reset();
+      renderDashboard(updated);
+    }
+
+    function renderDashboard(m) {
+      document.getElementById('authSection').style.display = 'none';
+      document.getElementById('memberDashboard').classList.add('active');
+
+      const initials = ((m.firstName[0] || '') + (m.lastName[0] || '')).toUpperCase();
+      document.getElementById('dashAvatar').textContent = initials || 'LC';
+      document.getElementById('dashName').textContent = `${m.firstName} ${m.lastName}`;
+      document.getElementById('dashRole').textContent = `🦁 ${m.role} · ${m.institution}`;
+      document.getElementById('dashMeta').textContent = `Member ID: ${m.memberId} · Area: ${m.area} · Joined: ${m.joinedDate}`;
+
+      const badge = document.getElementById('dashStatusBadge');
+      if (m.status === 'Active') {
+        badge.innerHTML = '✓ Approved Member · <a href="about.html#club-members" style="text-decoration:underline;color:inherit;">View Member List</a>';
+        badge.className = 'badge badge-green';
+      } else {
+        badge.textContent = `⏳ ${m.status}`;
+        badge.className = 'badge badge-gold';
+      }
+
+      const events = LEO_STORE.getEvents();
+      const regIds = m.registeredEvents || [];
+      const totalHours = events.filter(ev => regIds.includes(ev.id)).reduce((sum, ev) => sum + (ev.hours || 0), 0);
+      const notices = LEO_STORE.getAnnouncements();
+
+      document.getElementById('statEvents').textContent = regIds.length;
+      document.getElementById('statHours').textContent = totalHours;
+      document.getElementById('statNotices').textContent = notices.length;
+
+      const fields = [
+        ['Full Name', `${m.firstName} ${m.lastName}`],
+        ['Leo Member ID', m.memberId],
+        ['Email Address', m.email],
+        ['Mobile Number', m.mobile],
+        ['Date of Birth', m.dob || '—'],
+        ['Membership Status', m.status],
+        ['Institution / Occupation', m.institution],
+        ['Area / Thana (Cumilla)', m.area],
+        ['Motivation / Bio', m.reason || 'Serving Cumilla with Leo pride']
+      ];
+      document.getElementById('profileDetailsGrid').innerHTML = fields.map(([k, v]) =>
+        `<div class="profile-kv"><div class="profile-k">${k}</div><div class="profile-v">${v}</div></div>`
+      ).join('');
+
+      document.getElementById('editMobile').value = m.mobile;
+      document.getElementById('editInstitution').value = m.institution;
+      document.getElementById('editArea').value = m.area;
+
+      document.getElementById('memberEventsList').innerHTML = events.map(ev => {
+        const joined = regIds.includes(ev.id);
+        return `
+          <div class="event-row">
+            <div>
+              <div class="event-row-title">${ev.title}</div>
+              <div class="event-row-date">📅 ${ev.date} · 🕘 ${ev.time} · 📍 ${ev.location} (${ev.hours} hrs)</div>
+            </div>
+            <button class="btn btn-sm ${joined ? 'btn-outline-navy' : 'btn-primary'}" onclick="toggleEventRsvp('${ev.id}')">
+              ${joined ? '✓ Registered (Cancel)' : '+ Register Now'}
+            </button>
+          </div>`;
+      }).join('');
+
+      document.getElementById('memberNoticesList').innerHTML = notices.map(n => `
+        <div class="event-row">
+          <div>
+            <div class="event-row-title">${n.title}</div>
+            <div class="event-row-date">Posted ${n.date} by ${n.postedBy} — ${n.message || ''}</div>
+          </div>
+          <span class="badge ${n.priority === 'Urgent' ? 'badge-red' : 'badge-navy'}">${n.priority || n.category}</span>
+        </div>`).join('');
+    }
+
+    (function initPortal() {
+      const current = LEO_STORE.getCurrentMember();
+      if (current) {
+        renderDashboard(current);
+      } else if (window.location.hash === '#register') {
+        switchTab('register');
+      }
+    })();
+  </script>
+</body>
+</html>
