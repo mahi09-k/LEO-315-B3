@@ -352,36 +352,47 @@
         return;
       }
       const token = LEO_STORE.encodeApplicationToken(res.member);
-      const waText = encodeURIComponent(
+      const rawText =
         `Leo Club Joining Request\n` +
         `Name: ${res.member.firstName} ${res.member.lastName}\n` +
         `ID: ${res.member.memberId}\n` +
         `Email: ${res.member.email}\n` +
         `Phone: ${res.member.mobile}\n` +
         `Institution: ${res.member.institution} (${res.member.area})\n\n` +
-        `${token}`
-      );
+        `${token}`;
+      const waText = encodeURIComponent(rawText);
+      const mailSubject = encodeURIComponent(`Leo Joining Request: ${res.member.firstName} ${res.member.lastName} (${res.member.memberId})`);
+      const mailBody = encodeURIComponent(rawText);
       document.getElementById('registerForm').reset();
       switchTab('login');
       document.getElementById('loginIdentifier').value = res.member.email;
       showAlert(
         'loginAlert',
         'success',
-        `✅ Registration submitted! Your Leo Member ID is <strong>${res.member.memberId}</strong> (Status: <strong>Pending Approval</strong>).<br>` +
+        `✅ Joining request submitted! Your Leo Member ID is <strong>${res.member.memberId}</strong> (Status: <strong>Pending Approval</strong>).<br>` +
+        `<span style="font-size:0.84rem;display:block;margin-top:4px;">Your account will unlock once the <strong>Administrator</strong> or <strong>Moderator</strong> approves your request.</span>` +
         `<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">` +
-        `<a href="https://wa.me/8801626629696?text=${waText}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">📲 Send Request to Admin (WhatsApp)</a>` +
+        `<a href="https://wa.me/8801626629696?text=${waText}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">📲 Notify via WhatsApp</a>` +
+        `<a href="mailto:kayumvexa@gmail.com,sbksiam72@gmail.com?subject=${mailSubject}&body=${mailBody}" class="btn btn-outline-navy btn-sm">✉️ Email Admin &amp; Moderator</a>` +
         `<button type="button" class="btn btn-outline-navy btn-sm" onclick="navigator.clipboard.writeText('${token}').then(()=>this.textContent='✓ Code Copied!')">📋 Copy Request Code</button>` +
         `</div>`
       );
     }
 
-    function handleLogin(e) {
+    async function handleLogin(e) {
       e.preventDefault();
+      await LEO_STORE.pullMembersFromCloud();
       const id = document.getElementById('loginIdentifier').value;
       const pw = document.getElementById('loginPassword').value;
       const res = LEO_STORE.loginMember(id, pw);
       if (!res.ok) {
-        showAlert('loginAlert', 'error', res.error);
+        if (res.pending && res.member) {
+          const token = LEO_STORE.encodeApplicationToken(res.member);
+          const waText = encodeURIComponent(`Leo Club Joining Request\nName: ${res.member.firstName} ${res.member.lastName}\nID: ${res.member.memberId}\nEmail: ${res.member.email}\n\n${token}`);
+          showAlert('loginAlert', 'error', `${res.error}<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;"><a href="https://wa.me/8801626629696?text=${waText}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">📲 Notify Admin (WhatsApp)</a><button type="button" class="btn btn-outline-navy btn-sm" onclick="navigator.clipboard.writeText('${token}').then(()=>this.textContent='✓ Code Copied!')">📋 Copy Request Code</button></div>`);
+        } else {
+          showAlert('loginAlert', 'error', res.error);
+        }
         return;
       }
       renderDashboard(res.member);
@@ -390,9 +401,20 @@
     function startGoogleMemberSignIn() {
       LEO_GOOGLE_AUTH.open({
         mode: 'member',
-        onVerified: ({ email, mobile, fullName }) => {
+        onVerified: async ({ email, mobile, fullName }) => {
+          await LEO_STORE.pullMembersFromCloud();
           const res = LEO_STORE.loginWithGoogleVerified({ email, mobile, firstName: fullName });
-          if (res.ok) renderDashboard(res.member);
+          if (!res.ok) {
+            if (res.pending && res.member) {
+              const token = LEO_STORE.encodeApplicationToken(res.member);
+              const waText = encodeURIComponent(`Leo Club Joining Request\nName: ${res.member.firstName} ${res.member.lastName}\nID: ${res.member.memberId}\nEmail: ${res.member.email}\n\n${token}`);
+              showAlert('loginAlert', 'error', `${res.error}<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;"><a href="https://wa.me/8801626629696?text=${waText}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">📲 Notify Admin (WhatsApp)</a><button type="button" class="btn btn-outline-navy btn-sm" onclick="navigator.clipboard.writeText('${token}').then(()=>this.textContent='✓ Code Copied!')">📋 Copy Request Code</button></div>`);
+            } else {
+              showAlert('loginAlert', 'error', res.error);
+            }
+            return;
+          }
+          renderDashboard(res.member);
         }
       });
     }

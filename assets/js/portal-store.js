@@ -304,6 +304,21 @@ const LEO_STORE = {
     if (!found) {
       return { ok: false, error: 'Invalid Email/Member ID or password. Please check your registered credentials.' };
     }
+    if (found.status === 'Pending Approval') {
+      return {
+        ok: false,
+        pending: true,
+        member: found,
+        error: '⏳ Your membership request is still <strong>Pending Approval</strong>. You cannot access your account until an Administrator or Moderator approves your request.'
+      };
+    }
+    if (found.status !== 'Active') {
+      return {
+        ok: false,
+        declined: true,
+        error: `❌ Account access denied (Status: <strong>${found.status}</strong>). Please contact the club Administrator or Moderator.`
+      };
+    }
     localStorage.setItem(this.KEYS.SESSION_MEMBER, found.memberId);
     return { ok: true, member: found };
   },
@@ -324,6 +339,17 @@ const LEO_STORE = {
         verifiedAt: new Date().toISOString()
       };
       this.saveMembers(members);
+      if (members[idx].status !== 'Active') {
+        return {
+          ok: false,
+          pending: members[idx].status === 'Pending Approval',
+          member: members[idx],
+          isNew: false,
+          error: members[idx].status === 'Pending Approval'
+            ? '⏳ Your joining request is still <strong>Pending Approval</strong>. You cannot access your account until an Administrator or Moderator approves it.'
+            : `❌ Account access denied (Status: <strong>${members[idx].status}</strong>).`
+        };
+      }
       localStorage.setItem(this.KEYS.SESSION_MEMBER, members[idx].memberId);
       return { ok: true, member: members[idx], isNew: false };
     }
@@ -354,14 +380,24 @@ const LEO_STORE = {
     };
     members.push(newMember);
     this.saveMembers(members);
-    localStorage.setItem(this.KEYS.SESSION_MEMBER, newMember.memberId);
-    return { ok: true, member: newMember, isNew: true };
+    return {
+      ok: false,
+      pending: true,
+      member: newMember,
+      isNew: true,
+      error: `⏳ Joining request submitted! Your Leo Member ID is <strong>${newMember.memberId}</strong> (Status: <strong>Pending Approval</strong>). You cannot access your account until the Administrator or Moderator approves your request.`
+    };
   },
 
   getCurrentMember() {
     const id = localStorage.getItem(this.KEYS.SESSION_MEMBER);
     if (!id) return null;
-    return this.getMembers().find(m => m.memberId === id) || null;
+    const found = this.getMembers().find(m => m.memberId === id) || null;
+    if (!found || found.status !== 'Active') {
+      localStorage.removeItem(this.KEYS.SESSION_MEMBER);
+      return null;
+    }
+    return found;
   },
 
   updateMember(memberId, updates) {

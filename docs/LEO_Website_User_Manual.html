@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Leo Club of Cumilla Victorians | Website User Manual</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 22mm 18mm 22mm 18mm;
+      @top-right {
+        content: "LEO CLUB OF CUMILLA VICTORIANS  |  WEBSITE USER MANUAL";
+        font-family: "Georgia", "Times New Roman", serif;
+        font-size: 8.5pt;
+        color: #555555;
+      }
+      @bottom-center {
+        content: "Leo Club of Cumilla Victorians • Department of CSE, CCN University of Science and Technology";
+        font-family: "Georgia", "Times New Roman", serif;
+        font-size: 8.5pt;
+        color: #666666;
+      }
+    }
+    @page :first {
+      @top-right { content: "LEO CLUB OF CUMILLA VICTORIANS  |  WEBSITE USER MANUAL"; }
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Georgia", "Times New Roman", serif;
+      font-size: 10.5pt;
+      line-height: 1.52;
+      color: #111111;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Cover Page */
+    .cover-page {
+      min-height: 240mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding-top: 28mm;
+      text-align: center;
+      page-break-after: always;
+    }
+    .cover-org-top {
+      font-size: 20pt;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 10mm;
+      color: #111111;
+    }
+    .cover-title {
+      font-size: 24pt;
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0 0 8mm;
+      color: #111111;
+    }
+    .cover-subtitle {
+      font-size: 11.5pt;
+      color: #222222;
+      margin: 0 auto 6mm;
+      max-width: 145mm;
+    }
+    .cover-bar {
+      width: 100%;
+      height: 5px;
+      background: #0E4D5D;
+      margin: 0 0 12mm;
+    }
+    .cover-meta {
+      font-size: 11pt;
+      line-height: 1.75;
+      color: #111111;
+    }
+    .cover-meta strong { font-size: 11.5pt; }
+    .cover-meta a { color: #111111; text-decoration: none; }
+
+    /* Headings */
+    h1.sec-title {
+      font-size: 16pt;
+      font-weight: 700;
+      margin: 16pt 0 6pt;
+      color: #111111;
+      page-break-after: avoid;
+    }
+    h1.sec-title:first-child { margin-top: 0; }
+    h2.sub-title {
+      font-size: 11.5pt;
+      font-weight: 700;
+      margin: 12pt 0 5pt;
+      color: #111111;
+      page-break-after: avoid;
+    }
+    p { margin: 0 0 8pt; text-align: justify; }
+
+    ul {
+      margin: 4pt 0 10pt 0;
+      padding-left: 18pt;
+    }
+    li {
+      margin-bottom: 3.5pt;
+      text-align: justify;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8pt 0 14pt;
+      font-size: 9.5pt;
+      page-break-inside: auto;
+    }
+    tr { page-break-inside: avoid; break-inside: avoid; }
+    th, td {
+      border: 0.75pt solid #222222;
+      padding: 5pt 7pt;
+      vertical-align: top;
+      text-align: left;
+    }
+    th {
+      font-weight: 700;
+      text-align: center;
+      background: #F6F8F9;
+    }
+    td.key-col {
+      font-weight: 700;
+      width: 31%;
+    }
+    .tree-cell {
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 9pt;
+      white-space: nowrap;
+    }
+    .code-inline {
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 9.2pt;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1: COVER -->
+  <section class="cover-page">
+    <div class="cover-org-top">LEO CLUB OF CUMILLA VICTORIANS</div>
+    <h1 class="cover-title">WEBSITE<br>USER MANUAL</h1>
+    <p class="cover-subtitle">A practical guide to navigating the official club website, Member Portal, and Admin &amp; Moderator Dashboard</p>
+    <div class="cover-bar"></div>
+    <div class="cover-meta">
+      <strong>Leo Club of Cumilla Victorians · District 315-B3, Bangladesh</strong><br>
+      Official Website: https://leo-315-b3.vercel.app<br>
+      Source Repository: https://github.com/mahi09-k/LEO-315-B3<br><br>
+      <em>System Analysis &amp; Design (SAD) Project — Department of CSE<br>
+      CCN University of Science and Technology</em>
+    </div>
+  </section>
+
+  <!-- SECTION 1 -->
+  <h1 class="sec-title">1. Getting Started</h1>
+  <p>The Leo Club of Cumilla Victorians website can be accessed from a desktop computer, laptop, tablet, or smartphone with an internet connection. The layout adapts automatically to both PC and mobile screens.</p>
+
+  <h2 class="sub-title">1.1 Open the website</h2>
+  <ul>
+    <li>Open a web browser such as Google Chrome, Microsoft Edge, Firefox, or Safari.</li>
+    <li>Click the address bar and enter <span class="code-inline">https://leo-315-b3.vercel.app</span> (or open <span class="code-inline">index.html</span> locally).</li>
+    <li>Press Enter and wait for the homepage to load.</li>
+    <li>If the page does not load, verify your internet connection and refresh the browser tab.</li>
+  </ul>
+
+  <h2 class="sub-title">1.2 Basic navigation</h2>
+  <ul>
+    <li>Use the top navigation bar links (<strong>Home</strong>, <strong>About</strong>, <strong>Activities</strong>, <strong>Members</strong>, and <strong>Join Leo</strong>) to move between sections.</li>
+    <li>Use the browser Back button to return to the previous page, or <span class="code-inline">Ctrl + F</span> (<span class="code-inline">Command + F</span> on Mac) to search text on a page.</li>
+    <li>On mobile devices, tap the three-line menu button (<strong>☰</strong>) in the top-right corner to expand the collapsed navigation menu.</li>
+  </ul>
+
+  <!-- SECTION 2 -->
+  <h1 class="sec-title">2. Understanding the Homepage</h1>
+  <p>The homepage (<span class="code-inline">index.html</span>) serves as the main entry point for visitors, prospective members, and officers. It introduces the club’s mission, core causes, recent service activities, leadership, and project credits.</p>
+
+  <h2 class="sub-title">2.1 Main homepage areas</h2>
+  <table>
+    <thead>
+      <tr><th>Homepage area</th><th>Purpose</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="key-col">Notice Ticker &amp; Header</td><td>Displays urgent club notices (such as the Membership Drive) and provides navigation links across the website.</td></tr>
+      <tr><td class="key-col">Hero Banner &amp; Stats</td><td>Presents the club identity (“Giving Back · Moving Forward”), active member count (50+), projects completed (15+), and lives touched (1,500+).</td></tr>
+      <tr><td class="key-col">What We Stand For (Core Causes)</td><td>Highlights the five service pillars: Environment, Vision &amp; Health, Youth &amp; Education, Disaster Relief, and Hunger Relief.</td></tr>
+      <tr><td class="key-col">About Our Club</td><td>Summarizes the club’s charter under Lions Clubs International (District 315-B3) and links to the full About page.</td></tr>
+      <tr><td class="key-col">Recent Activities &amp; Events</td><td>Displays recent club programs. Clicking any activity card opens its full details and multi-photo gallery modal.</td></tr>
+      <tr><td class="key-col">Membership Drive &amp; Eligibility</td><td>Lists eligibility rules (age 18–28, cooperative team player, resident of Cumilla/Dhaka) with direct links to Join As a Leo or WhatsApp (<span class="code-inline">01626629696</span>).</td></tr>
+      <tr><td class="key-col">Project &amp; Development Credits</td><td>Recognizes the project supervisor, student developers, moderator, and technical analyst from CCN University of Science and Technology.</td></tr>
+      <tr><td class="key-col">Footer</td><td>Contains quick links, service causes, District 315-B3 badge, and club contact details.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="sub-title">2.2 Recommended way to use the homepage</h2>
+  <ul>
+    <li>Check the scrolling <strong>Notice Ticker</strong> at the top for active membership drives and recent service week announcements.</li>
+    <li>Click any card under <strong>Recent Activities</strong> to inspect event dates, venues, highlights, and photographs.</li>
+    <li>Select <strong>Join As a Leo</strong> in the Membership Drive section to open the registration form directly.</li>
+    <li>Scroll to <strong>Project &amp; Development Credits</strong> or the <strong>Footer</strong> for supervision and contact details.</li>
+  </ul>
+
+  <!-- SECTION 3 -->
+  <h1 class="sec-title">3. About the Club &amp; Executive Committee</h1>
+  <p>The About page (<span class="code-inline">about.html</span>) provides complete background information on the Leo Club of Cumilla Victorians, its governance, and its 2026–27 Executive Committee.</p>
+
+  <h2 class="sub-title">3.1 Sections available on the About page</h2>
+  <table>
+    <thead>
+      <tr><th>Section</th><th>Information displayed</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="key-col">Mission &amp; Vision</td><td>Core purpose of youth leadership development, community service, and compassion-driven action across Cumilla and beyond.</td></tr>
+      <tr><td class="key-col">Charter &amp; Journey Timeline</td><td>Chronological milestones from Charter Year 2025–2026 through District Champion Club recognition and October Service Week 2026.</td></tr>
+      <tr><td class="key-col">Core Values</td><td>Leadership, Experience, Opportunity, Integrity, Inclusiveness, and Community Impact.</td></tr>
+      <tr><td class="key-col">Executive Committee (2026–27)</td><td>Official roster of 22 club officers including Club Advisor, Club Director, President, Vice Presidents, Secretary, Treasurer, Advisors to the President, Joint Secretaries, Membership Chairperson, Special Aids, and Co-ordinators.</td></tr>
+      <tr><td class="key-col">Affiliations</td><td>Lions Clubs International, Leo District Council 315-B3, and CCN University of Science and Technology (academic partner).</td></tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 4 -->
+  <h1 class="sec-title">4. Exploring Activities &amp; Event Details</h1>
+  <p>The Activities page (<span class="code-inline">activities.html</span>) documents community service programs conducted by the club and allows visitors to filter projects by category and view full event galleries.</p>
+
+  <h2 class="sub-title">4.1 Filter and browse projects</h2>
+  <ul>
+    <li>Open <strong>Activities</strong> from the main navigation bar.</li>
+    <li>Use the category filter buttons (for example, <strong>All Projects</strong>, <strong>Environment</strong>, <strong>Health</strong>, <strong>Education</strong>, <strong>Digital Safety</strong>, or <strong>Leadership</strong>) to narrow the project list.</li>
+    <li>Review each card’s category badge, title, venue, date, and brief summary.</li>
+  </ul>
+
+  <h2 class="sub-title">4.2 View full details and photo gallery</h2>
+  <ul>
+    <li>Click any activity card (or its <strong>View Details</strong> button) on either the Homepage or the Activities page.</li>
+    <li>A detail modal opens displaying the full description, date, venue, key impact highlights, and an interactive photo gallery.</li>
+    <li>Use the left/right arrows or thumbnail strip to browse all event photographs, then click <strong>✕</strong> or outside the dialog to close.</li>
+  </ul>
+
+  <!-- SECTION 5 -->
+  <h1 class="sec-title">5. Member Portal: Joining &amp; Account Access</h1>
+  <p>The Member Portal (<span class="code-inline">member-portal.html</span>) enables prospective members to apply for club membership and existing members to view their profile, Leo ID, and event registrations.</p>
+
+  <h2 class="sub-title">5.1 Submitting a membership joining request</h2>
+  <ul>
+    <li>Open the <strong>Members</strong> page and select the <strong>Join Leo</strong> tab (or click <strong>Join Leo</strong> from the header).</li>
+    <li>Fill in First Name, Last Name, Email Address, Mobile Number, Date of Birth, Institution/Occupation, Area/Thana, Password (minimum 6 characters), and Confirm Password.</li>
+    <li>Tick the Code of Conduct agreement checkbox and click <strong>Submit Membership Registration</strong>.</li>
+    <li>The system assigns a unique Leo Member ID (format <span class="code-inline">LEO-CV-2026-XXX</span>) with status <strong>Pending Approval</strong>.</li>
+  </ul>
+
+  <h2 class="sub-title">5.2 Signing in (Email/ID or Google + Dual OTP)</h2>
+  <ul>
+    <li><strong>Standard Sign In:</strong> Enter your registered Email Address or Leo Member ID along with your password and click <strong>Sign In to Member Portal</strong>.</li>
+    <li><strong>Continue with Google (Gmail + Phone OTP):</strong> Click <strong>Continue with Google (Gmail + Phone OTP)</strong>, enter your <span class="code-inline">@gmail.com</span> address and mobile number, and verify both 6-digit OTP codes before the 120-second timer expires.</li>
+    <li><em>Note on Local Preview Mode:</em> When hosted as a static site without a live SMTP/SMS server configured, the verification dialog shows the generated Gmail and Phone OTP codes in a Local Verification Preview box so the two-factor flow can be tested end-to-end.</li>
+  </ul>
+
+  <h2 class="sub-title">5.3 Sending a joining request across devices</h2>
+  <ul>
+    <li>Because static browser storage (<span class="code-inline">localStorage</span>) is local to each device unless Cloud Sync is configured, applicants see two sharing buttons immediately after registration:</li>
+    <li><strong>Send Request to Admin (WhatsApp):</strong> Opens WhatsApp (<span class="code-inline">01626629696</span>) pre-filled with the applicant’s details and encoded <span class="code-inline">LEOAPP:...</span> request code.</li>
+    <li><strong>Copy Request Code:</strong> Copies the <span class="code-inline">LEOAPP:...</span> token to the clipboard so an Administrator or Moderator can import it directly.</li>
+  </ul>
+
+  <!-- SECTION 6 -->
+  <h1 class="sec-title">6. Admin &amp; Moderator Dashboard</h1>
+  <p>The Admin &amp; Moderator Portal (<span class="code-inline">admin-dashboard.html</span>, linked from the bottom banner of the Member Portal) allows authorized club officers to manage members, events, volunteers, announcements, attendance, and reports.</p>
+
+  <h2 class="sub-title">6.1 Signing in as Administrator or Moderator</h2>
+  <ul>
+    <li>Open <span class="code-inline">admin-dashboard.html</span> and sign in using an authorized personal Gmail and password (or via <strong>Continue with Google (Gmail + Phone OTP)</strong>).</li>
+    <li>Authorized accounts are restricted to entries stored in the club’s Administrator/Moderator roster; general visitors cannot assign themselves as administrators.</li>
+    <li>On mobile screens, tap the <strong>☰</strong> button in the top bar to open the navigation drawer and <strong>✕</strong> (or tap outside) to close it.</li>
+  </ul>
+
+  <h2 class="sub-title">6.2 Dashboard sections and functions</h2>
+  <table>
+    <thead>
+      <tr><th>Sidebar section</th><th>Capabilities</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="key-col">Overview</td><td>Displays active member count, pending approval count, projects completed, recent activity log, and live Pending Member Approvals with quick Approve/Reject actions.</td></tr>
+      <tr><td class="key-col">Members</td><td>Shows the Pending Member Approvals queue, <strong>Import Request</strong> bar for <span class="code-inline">LEOAPP:...</span> codes, full searchable/filterable member directory, manual <strong>+ Add Member</strong> form, and CSV export.</td></tr>
+      <tr><td class="key-col">Events</td><td>Create and manage upcoming events and publish new or updated club activities with category, date, venue, and details.</td></tr>
+      <tr><td class="key-col">Volunteers</td><td>Assign club members to specific activities, log volunteer hours, track total hours, and toggle completion status.</td></tr>
+      <tr><td class="key-col">Announcements</td><td>Publish club notices by category and priority (Normal / Urgent) to keep members informed.</td></tr>
+      <tr><td class="key-col">Attendance</td><td>Record session name and date, mark Active members Present or Absent, and review Saved Attendance Records.</td></tr>
+      <tr><td class="key-col">Reports</td><td>View live summary metrics and export CSV reports for Activities, Members, Attendance, or print a summary PDF.</td></tr>
+      <tr><td class="key-col">Club Settings</td><td><em>Administrator only:</em> Assign or remove Administrator/Moderator Gmail accounts, and optionally configure a Firebase Realtime Database URL for automatic cross-device Cloud Sync.</td></tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 7 -->
+  <h1 class="sec-title" style="page-break-before: always;">7. Project Team &amp; Credits</h1>
+  <p>This platform was designed and developed as a System Analysis &amp; Design (SAD) project by students and faculty of the Department of Computer Science and Engineering (CSE), CCN University of Science and Technology.</p>
+  <table>
+    <thead>
+      <tr><th>Role</th><th>Name</th><th>Affiliation / ID</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="key-col">Supervisor</td><td>Mohammed Aftab Uddin Alif</td><td>Lecturer, Dept. of CSE, CCN University of Science and Technology</td></tr>
+      <tr><td class="key-col">Developer</td><td>Nusrat Jahan Jabin</td><td>ID: 111224118 · Dept. of CSE, CCN University of Science and Technology</td></tr>
+      <tr><td class="key-col">Developer</td><td>Nahida Sultana Ifty</td><td>ID: 111224130 · Dept. of CSE, CCN University of Science and Technology</td></tr>
+      <tr><td class="key-col">Moderator &amp; Developer</td><td>Leo Md. Abu Talha Sheyam</td><td>ID: 111224108 · Dept. of CSE, CCN University of Science and Technology</td></tr>
+      <tr><td class="key-col">Technical Analyst</td><td>Abdul Kayum Sarker</td><td>ID: 111224120 · Dept. of CSE, CCN University of Science and Technology</td></tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 8 -->
+  <h1 class="sec-title">8. Contacting Leo Club of Cumilla Victorians</h1>
+  <table>
+    <thead>
+      <tr><th>Contact type</th><th>Details</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="key-col">Club Name</td><td>Leo Club of Cumilla Victorians</td></tr>
+      <tr><td class="key-col">District</td><td>Leo District Council 315-B3 · Multiple District 315 Bangladesh</td></tr>
+      <tr><td class="key-col">Charter Year</td><td>2025–2026 (2026–27 Executive Committee Active)</td></tr>
+      <tr><td class="key-col">WhatsApp / Helpline</td><td>01626629696 (+880 1626-629696)</td></tr>
+      <tr><td class="key-col">Academic Partner</td><td>CCN University of Science and Technology, Kotbari, Cumilla</td></tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 9 -->
+  <h1 class="sec-title">9. Troubleshooting and Safe Browsing</h1>
+  <table>
+    <thead>
+      <tr><th>Problem</th><th>Suggested action</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="key-col">Website does not open</td><td>Check your internet connection, confirm <span class="code-inline">https://leo-315-b3.vercel.app</span>, or verify Vercel access if Deployment Protection is enabled.</td></tr>
+      <tr><td class="key-col">Joining request not visible on another device</td><td>Use <strong>Send Request to Admin (WhatsApp)</strong> or paste the <span class="code-inline">LEOAPP:...</span> code into <strong>Import Request</strong>, or configure a Firebase Realtime DB URL in <strong>Club Settings → Cross-Device Cloud Sync</strong>.</td></tr>
+      <tr><td class="key-col">OTP codes not arriving via SMS/email</td><td>In static mode without an external OTP webhook configured, read the codes from the <strong>Local Verification Preview</strong> box inside the Google OTP dialog.</td></tr>
+      <tr><td class="key-col">Admin menu hidden on mobile</td><td>Tap the <strong>☰</strong> menu icon in the top-left of the Admin topbar to open the slide-over navigation drawer.</td></tr>
+      <tr><td class="key-col">Table columns look wide on phone</td><td>Swipe left/right directly inside the table card; wide member and attendance tables scroll horizontally within their container.</td></tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 10 -->
+  <h1 class="sec-title">10. Website Structure at a Glance</h1>
+  <p>The following simplified map summarizes all pages and key workflows across the platform:</p>
+  <table>
+    <thead>
+      <tr><th style="width:36%;">Website Page / Section</th><th>Purpose &amp; Available Actions</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="tree-cell">Leo Club Website (<span class="code-inline">index.html</span>)</td><td>Homepage → Notice ticker, core causes, club overview, clickable recent activities, membership drive, and project credits</td></tr>
+      <tr><td class="tree-cell">├── About (<span class="code-inline">about.html</span>)</td><td>Mission, vision, charter timeline (2025–2026), core values, 22-member Executive Committee (2026–27), and affiliations</td></tr>
+      <tr><td class="tree-cell">├── Activities (<span class="code-inline">activities.html</span>)</td><td>Category filters and interactive activity detail modals with multi-photo galleries</td></tr>
+      <tr><td class="tree-cell">├── Member Portal (<span class="code-inline">member-portal.html</span>)</td><td>Join Leo registration, Email/ID sign-in, Google + Dual OTP verification, WhatsApp/Request Code forwarding, and Member Dashboard</td></tr>
+      <tr><td class="tree-cell">└── Admin Portal (<span class="code-inline">admin-dashboard.html</span>)</td><td>Administrator/Moderator sign-in, Member approvals &amp; import, Events, Volunteers, Announcements, Attendance, CSV Reports, and Club Settings</td></tr>
+    </tbody>
+  </table>
+
+</body>
+</html>

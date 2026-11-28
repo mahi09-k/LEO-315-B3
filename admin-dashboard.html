@@ -254,6 +254,10 @@
 
         <!-- DASHBOARD PAGE -->
         <div class="admin-page active" id="page-dashboard">
+          <div id="pendingRequestAlertBanner" style="display:none;background:#FFFBEB;border:1.5px solid #F59E0B;border-radius:var(--radius-md);padding:14px 18px;margin-bottom:20px;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <div style="font-size:0.88rem;color:#78350F;font-weight:600;" id="pendingRequestAlertText">🔔 New joining request(s) waiting for your approval.</div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="showPage('members',null)">Review Pending Requests →</button>
+          </div>
           <div class="admin-stat-grid">
             <div class="admin-stat-card">
               <div class="admin-stat-icon-box" style="background:rgba(0,45,98,0.1);">👥</div>
@@ -859,6 +863,17 @@
       const ovPending = document.getElementById('overviewPendingCount');
       if (ovActive) ovActive.textContent = activeCount;
       if (ovPending) ovPending.textContent = pending.length;
+
+      const pendingBanner = document.getElementById('pendingRequestAlertBanner');
+      const pendingBannerText = document.getElementById('pendingRequestAlertText');
+      if (pendingBanner && pendingBannerText) {
+        if (pending.length > 0) {
+          pendingBanner.style.display = 'flex';
+          pendingBannerText.innerHTML = `🔔 You have <strong>${pending.length}</strong> pending member joining request${pending.length > 1 ? 's' : ''} waiting for Administrator/Moderator approval.`;
+        } else {
+          pendingBanner.style.display = 'none';
+        }
+      }
 
       const ovPendingList = document.getElementById('overviewPendingList');
       if (ovPendingList) {
