@@ -7,7 +7,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css" />
   <style>
-    html, body { background: #F0F2F7; overflow-x: hidden; max-width: 100%; }
+    html, body { background: #F0F2F7; max-width: 100%; }
+    body { overflow-x: clip; }
 
     /* ---- ADMIN LOGIN ---- */
     .admin-login-wrap {
@@ -54,10 +55,13 @@
     .admin-nav-badge { margin-left: auto; background: var(--danger); color: var(--white); font-size: 0.65rem; font-weight: 700; padding: 2px 7px; border-radius: 10px; }
     .admin-sidebar-footer { padding: 16px 12px; border-top: 1px solid rgba(255,255,255,0.08); }
     .admin-main { margin-left: 260px; flex: 1; min-width: 0; width: 100%; display: flex; flex-direction: column; min-height: 100vh; }
-    .admin-sidebar-toggle { display: none; background: none; border: none; padding: 6px 8px; cursor: pointer; font-size: 1.35rem; color: var(--leo-navy); border-radius: 6px; }
-    .admin-sidebar-close { display: none; margin-left: auto; background: rgba(255,255,255,0.12); border: none; color: #fff; width: 30px; height: 30px; border-radius: 6px; cursor: pointer; font-size: 1rem; }
-    .admin-sidebar-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1150; }
+    .admin-sidebar-toggle { display: none; background: var(--off-white); border: 1px solid var(--light-gray); width: 40px; height: 40px; cursor: pointer; font-size: 1.35rem; color: var(--leo-navy); border-radius: 8px; touch-action: manipulation; flex-shrink: 0; }
+    .admin-sidebar-close { display: none; margin-left: auto; background: rgba(255,255,255,0.14); border: none; color: #fff; width: 34px; height: 34px; border-radius: 8px; cursor: pointer; font-size: 1rem; touch-action: manipulation; }
+    .admin-sidebar-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 9998; }
     .admin-sidebar-backdrop.open { display: block; }
+    .admin-mobile-tabs { display: none; background: var(--leo-navy-dark); padding: 8px 12px; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .admin-mobile-tab { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.85); border: none; padding: 7px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 600; white-space: nowrap; cursor: pointer; touch-action: manipulation; flex-shrink: 0; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+    .admin-mobile-tab.active { background: var(--leo-gold); color: var(--leo-navy-dark); font-weight: 700; }
     .admin-topbar {
       background: var(--white); padding: 0 28px; height: 64px;
       display: flex; align-items: center; justify-content: space-between;
@@ -135,11 +139,12 @@
     .activity-text { flex: 1; font-size: 0.85rem; }
     .activity-time { color: var(--mid-gray); font-size: 0.75rem; white-space: nowrap; }
     @media(max-width:1024px) { .admin-sidebar{width:220px;} .admin-main{margin-left:220px;} .charts-grid{grid-template-columns:1fr;} .admin-two-col{grid-template-columns:1fr !important;} }
-    @media(max-width:768px) {
-      .admin-sidebar { transform: translateX(-100%); z-index: 1200; }
-      .admin-sidebar.open { transform: translateX(0); box-shadow: 8px 0 30px rgba(0,0,0,0.35); }
+    @media(max-width:900px) {
+      .admin-sidebar { left: -280px; width: 260px; transform: none !important; z-index: 9999; transition: left 0.25s ease; }
+      .admin-sidebar.open { left: 0; box-shadow: 8px 0 30px rgba(0,0,0,0.4); }
       .admin-sidebar-toggle { display: inline-flex; align-items: center; justify-content: center; }
       .admin-sidebar-close { display: inline-flex; align-items: center; justify-content: center; }
+      .admin-mobile-tabs { display: flex; }
       .admin-main { margin-left: 0; width: 100%; max-width: 100%; }
       .admin-topbar { padding: 12px 16px; gap: 8px; }
       .admin-topbar-title { font-size: 0.92rem; }
@@ -248,6 +253,20 @@
           <span class="badge badge-green" style="font-size:0.7rem;">Online</span>
           <div class="topbar-avatar">A</div>
         </div>
+      </div>
+
+      <!-- MOBILE QUICK MENU BAR -->
+      <div class="admin-mobile-tabs" id="adminMobileTabs">
+        <button type="button" class="admin-mobile-tab active" data-page="dashboard" onclick="showPage('dashboard',this)">📊 Overview</button>
+        <button type="button" class="admin-mobile-tab" data-page="members" onclick="showPage('members',this)">👥 Members <span class="admin-nav-badge" style="margin-left:2px;">0</span></button>
+        <button type="button" class="admin-mobile-tab" data-page="events" onclick="showPage('events',this)">📅 Events</button>
+        <button type="button" class="admin-mobile-tab" data-page="volunteers" onclick="showPage('volunteers',this)">🤝 Volunteers</button>
+        <button type="button" class="admin-mobile-tab" data-page="announcements" onclick="showPage('announcements',this)">📢 Notices</button>
+        <button type="button" class="admin-mobile-tab" data-page="attendance" onclick="showPage('attendance',this)">✅ Attendance</button>
+        <button type="button" class="admin-mobile-tab" data-page="reports" onclick="showPage('reports',this)">📈 Reports</button>
+        <button type="button" class="admin-mobile-tab" data-page="settings" onclick="showPage('settings',this)">⚙️ Settings</button>
+        <a class="admin-mobile-tab" href="index.html">🌐 Site</a>
+        <button type="button" class="admin-mobile-tab" style="background:rgba(220,53,69,0.22);color:#fecaca;" onclick="adminLogout()">🚪 Sign Out</button>
       </div>
 
       <div class="admin-content">
@@ -678,10 +697,18 @@
       document.querySelectorAll('.admin-page').forEach(p => p.classList.remove('active'));
       document.getElementById('page-' + pageId).classList.add('active');
       document.querySelectorAll('.admin-nav-item').forEach(n => n.classList.remove('active'));
-      if (navItem) navItem.classList.add('active');
+      document.querySelectorAll('.admin-mobile-tab').forEach(t => {
+        t.classList.toggle('active', t.getAttribute('data-page') === pageId);
+      });
+      if (navItem && navItem.classList.contains('admin-nav-item')) {
+        navItem.classList.add('active');
+      } else {
+        const match = document.querySelector(`.admin-nav-item[onclick*="'${pageId}'"]`);
+        if (match) match.classList.add('active');
+      }
       const titles = { dashboard:'📊 Dashboard Overview', members:'👥 Member Management', events:'📅 Recent Activities & Events', volunteers:'🤝 Volunteer Management', announcements:'📢 Announcements & Notices', attendance:'✅ Attendance Tracking', reports:'📈 Reports & Analytics', settings:'⚙️ Gmail Admins & Moderators' };
       document.getElementById('pageTitle').textContent = titles[pageId] || '';
-      if (window.innerWidth <= 768) {
+      if (window.innerWidth <= 900) {
         toggleAdminSidebar(false);
       }
       syncAdminTables();
