@@ -351,10 +351,28 @@
         showAlert('registerAlert', 'error', res.error);
         return;
       }
+      const token = LEO_STORE.encodeApplicationToken(res.member);
+      const waText = encodeURIComponent(
+        `Leo Club Joining Request\n` +
+        `Name: ${res.member.firstName} ${res.member.lastName}\n` +
+        `ID: ${res.member.memberId}\n` +
+        `Email: ${res.member.email}\n` +
+        `Phone: ${res.member.mobile}\n` +
+        `Institution: ${res.member.institution} (${res.member.area})\n\n` +
+        `${token}`
+      );
       document.getElementById('registerForm').reset();
       switchTab('login');
       document.getElementById('loginIdentifier').value = res.member.email;
-      showAlert('loginAlert', 'success', `✅ Registration successful! Your Leo Member ID is <strong>${res.member.memberId}</strong>. Sign in below using your registered email/ID and password.`);
+      showAlert(
+        'loginAlert',
+        'success',
+        `✅ Registration submitted! Your Leo Member ID is <strong>${res.member.memberId}</strong> (Status: <strong>Pending Approval</strong>).<br>` +
+        `<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">` +
+        `<a href="https://wa.me/8801626629696?text=${waText}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">📲 Send Request to Admin (WhatsApp)</a>` +
+        `<button type="button" class="btn btn-outline-navy btn-sm" onclick="navigator.clipboard.writeText('${token}').then(()=>this.textContent='✓ Code Copied!')">📋 Copy Request Code</button>` +
+        `</div>`
+      );
     }
 
     function handleLogin(e) {

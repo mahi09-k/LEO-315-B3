@@ -13,7 +13,8 @@ const LEO_STORE = {
     EVENTS: 'leo_cv_events',
     ACTIVITIES: 'leo_cv_activities',
     VOLUNTEERS: 'leo_cv_volunteers',
-    ATTENDANCE: 'leo_cv_attendance'
+    ATTENDANCE: 'leo_cv_attendance',
+    CLOUD_URL: 'leo_cv_cloud_url'
   },
 
   DEFAULT_EVENTS: [
@@ -160,6 +161,110 @@ const LEO_STORE = {
 
   saveMembers(members) {
     localStorage.setItem(this.KEYS.MEMBERS, JSON.stringify(members));
+    this.pushMembersToCloud(members);
+  },
+
+  getCloudUrl() {
+    const cfg = (typeof window !== 'undefined' && window.LEO_SYNC_CONFIG && window.LEO_SYNC_CONFIG.cloudUrl) || '';
+    const saved = localStorage.getItem(this.KEYS.CLOUD_URL) || '';
+    return (saved || cfg).trim().replace(/\/+$/, '');
+  },
+
+  setCloudUrl(url) {
+    const clean = (url || '').trim().replace(/\/+$/, '');
+    if (clean) localStorage.setItem(this.KEYS.CLOUD_URL, clean);
+    else localStorage.removeItem(this.KEYS.CLOUD_URL);
+    return clean;
+  },
+
+  async pushMembersToCloud(members) {
+    const base = this.getCloudUrl();
+    if (!base) return false;
+    try {
+      await fetch(`${base}/leo_cv_members.json`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(members)
+      });
+      return true;
+    } catch { return false; }
+  },
+
+  async pullMembersFromCloud() {
+    const base = this.getCloudUrl();
+    if (!base) return { ok: false, reason: 'no_url' };
+    try {
+      const res = await fetch(`${base}/leo_cv_members.json`);
+      if (!res.ok) return { ok: false, reason: 'http_' + res.status };
+      const remote = await res.json();
+      if (Array.isArray(remote) && remote.length) {
+        const local = this.getMembers();
+        const byEmail = new Map(local.map(m => [m.email.toLowerCase(), m]));
+        remote.forEach(rm => {
+          if (rm && rm.email) {
+            const key = rm.email.toLowerCase();
+            if (!byEmail.has(key)) byEmail.set(key, rm);
+          }
+        });
+        const merged = Array.from(byEmail.values());
+        localStorage.setItem(this.KEYS.MEMBERS, JSON.stringify(merged));
+        return { ok: true, members: merged };
+      }
+      return { ok: true, members: this.getMembers() };
+    } catch { return { ok: false, reason: 'network' }; }
+  },
+
+  encodeApplicationToken(member) {
+    const payload = {
+      memberId: member.memberId,
+      firstName: member.firstName,
+      lastName: member.lastName,
+      email: member.email,
+      mobile: member.mobile || '',
+      dob: member.dob || '',
+      institution: member.institution || '',
+      area: member.area || 'Cumilla',
+      reason: member.reason || '',
+      joinedDate: member.joinedDate || ''
+    };
+    return 'LEOAPP:' + btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+  },
+
+  importApplicationToken(rawInput) {
+    const text = (rawInput || '').trim();
+    const match = text.match(/LEOAPP:([A-Za-z0-9+/=]+)/);
+    if (!match) return { ok: false, error: 'Invalid request code. Make sure it starts with LEOAPP:...' };
+    try {
+      const data = JSON.parse(decodeURIComponent(escape(atob(match[1]))));
+      if (!data.email || !data.firstName) return { ok: false, error: 'Incomplete application data.' };
+      const members = this.getMembers();
+      const idx = members.findIndex(m => m.email.toLowerCase() === data.email.toLowerCase());
+      if (idx >= 0) {
+        return { ok: false, error: `${data.firstName} ${data.lastName} (${data.email}) is already in the list (${members[idx].status}).` };
+      }
+      const seq = String(members.length + 1).padStart(3, '0');
+      const member = {
+        memberId: data.memberId || `LEO-CV-2026-${seq}`,
+        firstName: data.firstName,
+        lastName: data.lastName || '',
+        email: data.email.toLowerCase(),
+        mobile: data.mobile || '—',
+        dob: data.dob || '',
+        institution: data.institution || 'Cumilla',
+        area: data.area || 'Cumilla',
+        password: '',
+        reason: data.reason || '',
+        role: 'Leo Member',
+        status: 'Pending Approval',
+        joinedDate: data.joinedDate || new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+        registeredEvents: []
+      };
+      members.push(member);
+      this.saveMembers(members);
+      return { ok: true, member };
+    } catch {
+      return { ok: false, error: 'Could not decode application code. Please check the pasted text.' };
+    }
   },
 
   registerMember(data) {
